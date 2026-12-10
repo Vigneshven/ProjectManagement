@@ -1,0 +1,231 @@
+/* Project Page Styling */
+
+.project-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.table-card {
+    background-color: #ffffff;
+    border-radius: 10px;
+    border: 1px solid pink;
+    overflow: hidden;
+}
+
+.table-layout {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.project-table {
+    width: 100%;
+    text-align: left;
+}
+
+.project-table th {
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: darkred;
+    border-bottom: 1px solid gray;
+    border-right: 1px solid gray;
+    padding: 15px 25px;
+}
+
+.project-table td {
+    padding: 16px 24px;
+    border-bottom: 1px solid gray;
+    border-right: 1px solid gray;
+}
+
+.projects-table tbody tr:last-child td {
+    border-bottom: none;
+}
+.cell-actions {
+    text-align: right;
+}
+
+.cell-actions a {
+    text-decoration: none;
+}
+
+.btn-view {
+    color: #4057af;
+    background-color: #eef2ff;
+    margin-right: 6px;
+}
+
+.btn-edit {
+    color: #374151;
+    background-color: #f3f4f6;
+}
+
+/*(create and edit) pages styling */
+.form-card {
+    width: 100%;
+    max-width: 664px;
+    background-color: #ffffff;
+    padding: 32px;
+    margin: 0;
+    box-shadow: 0 4px 12px black;
+    border: 1px dashed;
+    border-radius: 10px;
+}
+
+.form-title {
+    font-size: 25px;
+    font-weight: 600;
+    color: #111827;
+    margin-top: 0;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.project-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+}
+
+.form-row {
+    display: flex;
+    gap: 16px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 15px;
+    font-family: inherit;
+    color: #111827;
+    background-color: #f9fafb;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    box-sizing: border-box;
+    transition:
+        border-color 0.2s,
+        box-shadow 0.2s,
+        background-color 0.2s;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-action {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 11px;
+    margin-top: 8px;
+}
+
+.error-text {
+    font-size: 14px;
+    color: #dc2626;
+    margin-top: 2px;
+}
+
+button {
+    padding: 10px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+/* Project Details Page Styling */
+
+.details-card {
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 32px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px black;
+    border: 1px dashed;
+}
+
+.details-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid pink;
+}
+
+.details-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: black;
+    margin: 0;
+}
+
+.detail-status {
+    text-transform: uppercase;
+}
+
+.details-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.detail-item {
+    flex: 1;
+}
+
+.detail-label {
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: black;
+    margin-bottom: 0.3rem;
+}
+
+.detail-value {
+    font-size: 16px;
+    color: darkmagenta;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.detail-row {
+    display: flex;
+    gap: 32px;
+}
+
+.btn-back {
+    text-decoration: none;
+    background-color: #04a399;
+    border-radius: 10px;
+    color: white;
+    padding: 9px;
+}
+
+.details-footer {
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid pink;
+}

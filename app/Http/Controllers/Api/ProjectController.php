@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\ProjectResource;
 use App\Models\Project;
+use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Http\Request;
 
 class ProjectController extends Controller
@@ -15,8 +17,8 @@ class ProjectController extends Controller
 
         return response()->json([
             'message' => 'Projects retrieved successfully',
-            'data' => $projects,
-        ], 200);
+            'data' => ProjectResource::collection($projects),
+        ], Response::HTTP_OK);
     }
 
     public function store(Request $request)
@@ -33,8 +35,8 @@ class ProjectController extends Controller
 
         return response()->json([
             'message' => 'Project created successfully',
-            'data' => $project,
-        ], 201);
+            'data' => new ProjectResource($project),
+        ], Response::HTTP_CREATED);
     }
 
     public function update(Request $request, Project $project)
@@ -52,8 +54,8 @@ class ProjectController extends Controller
 
         return response()->json([
             'message' => 'Project updated successfully',
-            'data' => $project,
-        ], 200);
+            'data' => new ProjectResource($project),
+        ], Response::HTTP_OK);
     }
 
     public function destroy(Project $project)
@@ -62,6 +64,6 @@ class ProjectController extends Controller
 
         return response()->json([
             'message' => 'project deleted successfully',
-        ], 200);
+        ], Response::HTTP_OK);
     }
 }

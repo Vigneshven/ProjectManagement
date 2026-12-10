@@ -42,6 +42,14 @@
                                 <td class="cell-actions">
                                     <a href="{{ route('projects.show', $project->id) }}" class="btn-view">View</a>
                                     <a href="{{ route('projects.edit', $project->id) }}" class="btn-edit">Edit</a>
+                                    <div class="delete-form">
+                                        <form action="{{ route('projects.destroy', $project->id) }}" method="post"
+                                            onsubmit="return confirm('Are you sure you want to delete this project?')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit">Delete</button>
+                                        </form>
+                                    </div>
                                 </td>
                             </tr>
                         @empty

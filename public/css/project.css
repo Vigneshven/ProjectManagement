@@ -14,6 +14,18 @@
     gap: 16px;
 }
 
+.header > a {
+    text-decoration: none;
+    text-transform: uppercase;
+    color: #4057af;
+    font-weight: bold;
+}
+
+.header > a:hover {
+    transform: scale(0.9);
+    transition: all 1s ease-in-out;
+}
+
 .table-card {
     background-color: #ffffff;
     border-radius: 10px;
@@ -50,11 +62,23 @@
     border-bottom: none;
 }
 .cell-actions {
-    text-align: right;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
 }
 
 .cell-actions a {
     text-decoration: none;
+}
+
+.delete-form {
+    display: inline-block;
+    margin: 0;
+}
+
+.delete-form button:hover {
+    cursor: pointer;
 }
 
 .btn-view {

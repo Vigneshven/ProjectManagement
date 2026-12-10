@@ -40,11 +40,12 @@
                                 <td>{{ $project->start_date}}</td>
                                 <td>{{ $project->end_date}}</td>
                                 <td class="cell-actions">
-                                    <a href="{{ route('projects.show', $project->id) }}" class="btn-view">View</a>
-                                    <a href="{{ route('projects.edit', $project->id) }}" class="btn-edit">Edit</a>
-                                    <div class="delete-form">
+                                    <div class="actions-btn">
+                                        <a href="{{ route('projects.show', $project->id) }}" class="btn-view">View</a>
+                                        <a href="{{ route('projects.edit', $project->id) }}" class="btn-edit">Edit</a>
                                         <form action="{{ route('projects.destroy', $project->id) }}" method="post"
-                                            onsubmit="return confirm('Are you sure you want to delete this project?')">
+                                            onsubmit="return confirm('Are you sure you want to delete this project?')"
+                                            class="delete-form">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit">Delete</button>

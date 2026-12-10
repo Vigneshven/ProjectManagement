@@ -13,12 +13,11 @@ class ProjectController extends Controller
     //
     public function index()
     {
-        $projects = Project::all();
+        $projects = Project::paginate(5);
 
-        return response()->json([
-            'message' => 'Projects retrieved successfully',
-            'data' => ProjectResource::collection($projects),
-        ], Response::HTTP_OK);
+        return ProjectResource::collection($projects)->additional([
+            'message' => 'Projects retrieved successfully'
+        ]);
     }
 
     public function store(Request $request)

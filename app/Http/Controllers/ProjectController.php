@@ -63,6 +63,7 @@ class ProjectController extends Controller
     public function edit(Project $project)
     {
         //
+        return view('projects.edit', compact('project'));
     }
 
     /**
@@ -71,6 +72,20 @@ class ProjectController extends Controller
     public function update(Request $request, Project $project)
     {
         //
+
+        $validated = $request->validate([
+            'name' => 'required|string|max:100',
+            'description' => 'nullable|string',
+            'status' => 'required|in:pending,in_progress,completed',
+            'start_date' => 'nullable|date',
+            'end_date' => 'nullable|date|after_or_equal:start_date',
+
+        ]);
+
+        $project->update($validated);
+
+        return redirect()->route('projects.index')->with('success', 'Project Updated Successfully');
+
     }
 
     /**

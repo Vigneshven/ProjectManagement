@@ -11,9 +11,16 @@ use Illuminate\Http\Request;
 class ProjectController extends Controller
 {
     //
-    public function index()
+    public function index(Request $request)
     {
-        $projects = Project::paginate(5);
+        $query = Project::query();
+        if ($request->filled('status')) {
+            $query->where('status', $request->status);
+        }
+        if ($request->filled('search')) {
+            $query->where('name', 'like', '%' . $request->search . '%');
+        }
+        $projects = $query->paginate(5);
 
         return ProjectResource::collection($projects)->additional([
             'message' => 'Projects retrieved successfully'

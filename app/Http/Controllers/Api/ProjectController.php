@@ -15,7 +15,9 @@ class ProjectController extends Controller
     {
         $validated = $request->validate([
             'status' => 'sometimes|in:pending,in_progress,completed',
-            'search' => 'sometimes|nullable|string|max:100'
+            'search' => 'sometimes|nullable|string|max:100',
+            'sort_by' => 'sometimes|nullable|in:name,status,start_date,end_date,created_at',
+            'sort_order' => 'sometimes|nullable|in:asc,desc',
         ]);
         $query = Project::query();
         if (isset($validated['status'])) {
@@ -24,7 +26,11 @@ class ProjectController extends Controller
         if (isset($validated['search'])) {
             $query->where('name', 'like', '%' . $validated['search'] . '%');
         }
-        $projects = $query->paginate(5);
+
+        $sortBy = $validated['sort_by'] ?? 'created_at';
+        $sortOrder = $validated['sort_order'];
+
+        $projects = $query->orderBy($sortBy, $sortOrder)->orderBy('id','asc')->paginate(5);
 
         return ProjectResource::collection($projects)->additional([
             'message' => 'Projects retrieved successfully'

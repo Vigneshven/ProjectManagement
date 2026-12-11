@@ -16,4 +16,14 @@ class Project extends Model
         'start_date',
         'end_date',
     ];
+
+    public function detail()
+    {
+        return $this->hasOne(ProjectDetail::class);
+    }
+
+    public function tasks()
+    {
+        return $this->hasMany(Task::class);
+    }
 }

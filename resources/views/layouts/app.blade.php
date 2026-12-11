@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'My Website')</title>
     <link rel="stylesheet" href="{{ asset('css/project.css') }}">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         * {
             box-sizing: border-box;
@@ -101,7 +102,7 @@
     <footer>
         <p>@ 2026 Project Management</p>
     </footer>
-
+    @stack('scripts')
 </body>
 
 </html>

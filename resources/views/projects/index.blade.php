@@ -10,14 +10,42 @@
                 <h1>All Projects</h1>
                 <p>Manage your project by Edit and View</p>
             </div>
-            <a href={{ route('projects.create') }}>Create Project</a>
+            <a href="{{ route('projects.create') }}" class="btn-create">Create Project</a>
         </div>
         @if (session('success'))
-            <p>{{ session('success') }}</p>
+            <div class="alert-success">{{ session('success') }}</div>
         @endif
+        <div class="search-filters">
+            <div class="form-group">
+                <label for="name-search">Search by Project Name</label>
+                <input type="text" id="name-search" placeholder="Enter your project name" />
+            </div>
+            <div class="form-group">
+                <label for="status-search">Filter by Status</label>
+                <select id="status-search">
+                    <option value="">All Status</option>
+                    <option value="pending">Pending</option>
+                    <option value="in_progress">In-Progress</option>
+                    <option value="completed">Completed</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="start-date">Start Date</label>
+                <input type="date" id="start-date">
+            </div>
+
+            <div class="form-group">
+                <label for="end-date">End Date</label>
+                <input type="date" id="end-date">
+            </div>
+            <div class="filter-actions">
+                <button type="button" id="search-button">Search</button>
+                <button type="button" id="reset-button">Reset</button>
+            </div>
+        </div>
         <div class="table-card">
             <div class="table-layout">
-                <table class="project-table">
+                <table id="projects-table" style="width: 100%;">
                     <thead>
                         <tr>
                             <th>ID</th>
@@ -30,37 +58,13 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @forelse ($projects as $project)
-                            <tr>
-                                <td>{{ $project->id }}</td>
-                                <td>{{ $project->name }}</td>
-                                <td>{{  $project->description }}</td>
-                                <td>{{ str_replace('In-progress', 'In-Progress', ucwords(str_replace('_', '-', $project->status))) }}
-                                </td>
-                                <td>{{ $project->start_date}}</td>
-                                <td>{{ $project->end_date}}</td>
-                                <td class="cell-actions">
-                                    <div class="actions-btn">
-                                        <a href="{{ route('projects.show', $project->id) }}" class="btn-view">View</a>
-                                        <a href="{{ route('projects.edit', $project->id) }}" class="btn-edit">Edit</a>
-                                        <form action="{{ route('projects.destroy', $project->id) }}" method="post"
-                                            onsubmit="return confirm('Are you sure you want to delete this project?')"
-                                            class="delete-form">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit">Delete</button>
-                                        </form>
-                                    </div>
-                                </td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="7">No Projects Found</td>
-                            </tr>
-                        @endforelse
                     </tbody>
                 </table>
             </div>
         </div>
     </div>
 @endsection
+
+@push('scripts')
+    @vite('resources/js/project-datatables.js')
+@endpush

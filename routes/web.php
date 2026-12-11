@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\ProjectDataTableController;
 use App\Http\Controllers\ProjectController;
 use Illuminate\Support\Facades\Route;
 
@@ -14,9 +15,11 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::view('/','home');
+Route::view('/', 'home');
 
-Route::view('/about','about');
+Route::view('/about', 'about');
+
+Route::view('/projects-datatable', 'projects.datatables');
 
 Route::get("/projects", [ProjectController::class, 'index'])->name('projects.index');
 
@@ -31,3 +34,7 @@ Route::get("/projects/{project}/edit", [ProjectController::class, 'edit'])->name
 Route::put("/projects/{project}", [ProjectController::class, 'update'])->name('projects.update');
 
 Route::delete("/projects/{project}", [ProjectController::class, 'destroy'])->name('projects.destroy');
+
+// yajra datatables endpoints
+
+Route::get('/projects-datatable', [ProjectDataTableController::class, 'index']);

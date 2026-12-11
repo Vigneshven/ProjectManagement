@@ -18,6 +18,10 @@ class ProjectController extends Controller
             'search' => 'sometimes|nullable|string|max:100',
             'sort_by' => 'sometimes|nullable|in:name,status,start_date,end_date,created_at',
             'sort_order' => 'sometimes|nullable|in:asc,desc',
+            'start_date_from' => 'sometimes|nullable|date',
+            'start_date_to' => 'sometimes|nullable|date|after_or_equal:start_date_from',
+            'end_date_from' => 'sometimes|nullable|date',
+            'end_date_to' => 'sometimes|nullable|date|after_or_equal:end_date_from',
         ]);
         $query = Project::query();
         if (isset($validated['status'])) {
@@ -27,10 +31,26 @@ class ProjectController extends Controller
             $query->where('name', 'like', '%' . $validated['search'] . '%');
         }
 
-        $sortBy = $validated['sort_by'] ?? 'created_at';
-        $sortOrder = $validated['sort_order'];
+        if (isset($validated['start_date_from'])) {
+            $query->where('start_date', '>=', $validated['start_date_from']);
+        }
 
-        $projects = $query->orderBy($sortBy, $sortOrder)->orderBy('id','asc')->paginate(5);
+        if (isset($validated['start_date_to'])) {
+            $query->where('start_date', '<=', $validated['start_date_to']);
+        }
+
+        if (isset($validated['end_date_from'])) {
+            $query->where('end_date', '>=', $validated['end_date_from']);
+        }
+
+        if (isset($validated['end_date_to'])) {
+            $query->where('end_date', '<=', $validated['end_date_to']);
+        }
+
+        $sortBy = $validated['sort_by'] ?? 'created_at';
+        $sortOrder = $validated['sort_order'] ?? 'desc';
+
+        $projects = $query->orderBy($sortBy, $sortOrder)->orderBy('id', 'asc')->paginate(5);
 
         return ProjectResource::collection($projects)->additional([
             'message' => 'Projects retrieved successfully'

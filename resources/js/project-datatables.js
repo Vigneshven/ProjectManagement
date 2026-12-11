@@ -1,0 +1,90 @@
+import DataTable from 'datatables.net-dt';
+
+const table = new DataTable('#projects-table', {
+    processing: true,
+    serverSide: true,
+    searching:false,
+
+    language:{
+        processing:"Loading projects...",
+        emptyTable:"No projects available",
+        zeroRecords:"No matching projects found",
+        info:"Showing _START_ to _END_ of total projects",
+        infoEmpty:"Showing 0 to 0 of 0 projects",
+        lengthMenu:"Show _MENU_ projects",
+        paginate:{
+            previous:"Previous",
+            next:"Next",
+        }
+    },
+
+    ajax:{
+        url:'/projects-datatable',
+        type:'GET',
+        data:(request)=>{
+            const name = document.querySelector("#name-search").value;
+            const status = document.querySelector("#status-search").value;
+            const startDate = document.querySelector("#start-date").value;
+            const endDate = document.querySelector("#end-date").value;
+
+            if(name){
+                request.name = name;
+            }
+            if(status){
+                request.status = status;
+            }
+            if(startDate){
+                request.start_date = startDate;
+            }
+            if(endDate){
+                request.end_date = endDate;
+            }
+        },
+    },
+
+    columns:[
+        {data:'id',name:'id'},
+        {data:'name',name:'name'},
+        {data:'description',name:'description'},
+        {data:'status',name:'status'},
+        {data:'start_date',name:'start_date'},
+        {data:'end_date',name:'end_date'},
+        {data:'actions',name:'actions',orderable:false,searchable:false},
+    ]
+});
+const startDateInput = document.querySelector("#start-date");
+const endDateInput = document.querySelector("#end-date");
+
+startDateInput.addEventListener('change', () => {
+    const startDate = startDateInput.value;
+
+    endDateInput.min = startDate;
+
+    if (endDateInput.value && endDateInput.value < startDate) {
+        endDateInput.value = '';
+    }
+});
+
+endDateInput.addEventListener('change',()=>{
+    startDateInput.max=endDateInput.value;
+    if(startDateInput && startDateInput.value>endDateInput.value){
+        startDateInput.value='';
+    }
+});
+
+document.querySelector("#search-button").addEventListener('click',()=>{
+    table.ajax.reload();
+});
+
+document.querySelector("#reset-button").addEventListener('click',()=>{
+    document.querySelector("#name-search").value='';
+    document.querySelector("#status-search").value='';
+    document.querySelector("#start-date").value='';
+    document.querySelector("#end-date").value='';
+    startDateInput.value = '';
+    endDateInput.value = '';
+
+    startDateInput.max = '';
+    endDateInput.min = '';
+    table.ajax.reload();
+})

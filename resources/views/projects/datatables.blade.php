@@ -1,0 +1,57 @@
+@extends('layouts.app')
+
+@section('title', 'Project DataTables')
+
+
+@section('content')
+    <div class="container">
+
+        <h1>Projects DataTables</h1>
+
+        <div class="search-filters">
+            <div class="form-group">
+                <label for="name-search">Search by Project Name</label>
+                <input type="text" id="name-search" placeholder="Enter your project name" />
+            </div>
+            <div class="form-group">
+                <label for="status-search">Filter by Status</label>
+                <select id="status-search">
+                    <option value="">All Status</option>
+                    <option value="pending">Pending</option>
+                    <option value="in_progress">In-Progress</option>
+                    <option value="completed">Completed</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="start-date">Start Date</label>
+                <input type="date" id="start-date">
+            </div>
+
+            <div class="form-group">
+                <label for="end-date">End Date</label>
+                <input type="date" id="end-date">
+            </div>
+            <button type="button" id="search-button">Search</button>
+            <button type="button" id="reset-button">Reset</button>
+        </div>
+
+        <table id="projects-table" style="width: 100%;">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                </tr>
+            </thead>
+        </table>
+
+    </div>
+
+@endsection
+
+@push('scripts')
+    @vite('resources/js/project-datatables.js')
+@endpush

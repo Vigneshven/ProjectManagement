@@ -13,12 +13,16 @@ class ProjectController extends Controller
     //
     public function index(Request $request)
     {
+        $validated = $request->validate([
+            'status' => 'sometimes|in:pending,in_progress,completed',
+            'search' => 'sometimes|nullable|string|max:100'
+        ]);
         $query = Project::query();
-        if ($request->filled('status')) {
-            $query->where('status', $request->status);
+        if (isset($validated['status'])) {
+            $query->where('status', $validated['status']);
         }
-        if ($request->filled('search')) {
-            $query->where('name', 'like', '%' . $request->search . '%');
+        if (isset($validated['search'])) {
+            $query->where('name', 'like', '%' . $validated['search'] . '%');
         }
         $projects = $query->paginate(5);
 

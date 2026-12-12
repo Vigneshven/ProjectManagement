@@ -17,4 +17,9 @@ class Comment extends Model
     {
         return $this->belongsTo(Task::class);
     }
+
+    public function commentable()
+    {
+        return $this->morphTo();
+    }
 }

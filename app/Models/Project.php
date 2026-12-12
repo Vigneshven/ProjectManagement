@@ -34,6 +34,6 @@ class Project extends Model
 
     public function comments()
     {
-        return $this->hasManyThrough(Comment::class, Task::class);
+        return $this->morphMany(Comment::class, 'commentable');
     }
 }

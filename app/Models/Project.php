@@ -31,4 +31,9 @@ class Project extends Model
     {
         return $this->belongsToMany(User::class);
     }
+
+    public function comments()
+    {
+        return $this->hasManyThrough(Comment::class, Task::class);
+    }
 }

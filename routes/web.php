@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\ProjectDataTableController;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\TaskDataTableController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -38,3 +39,5 @@ Route::delete("/projects/{project}", [ProjectController::class, 'destroy'])->nam
 // yajra datatables endpoints
 
 Route::get('/projects-datatable', [ProjectDataTableController::class, 'index']);
+
+Route::get('/projects/{project}/tasks-datatable', [TaskDataTableController::class, 'index']);

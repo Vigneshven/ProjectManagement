@@ -12,7 +12,8 @@
         <div class="details-header">
             <h1 class="details-title">Project Details</h1>
             <h3 class="detail-status">STATUS :
-                {{ str_replace('In-progress', 'In-Progress', ucwords(str_replace('_', '-', $project->status))) }}</h3>
+                {{ str_replace('In-progress', 'In-Progress', ucwords(str_replace('_', '-', $project->status))) }}
+            </h3>
         </div>
 
         <div class="details-body">
@@ -41,5 +42,55 @@
 
         </div>
     </div>
+    <div>
+        <div class="details-header">
+            <h1 class="details-title">Project Tasks</h1>
+        </div>
+        <div class="search-filters">
+            <div class="form-group">
+                <label for="title-search">Search by Project title</label>
+                <input type="text" id="title-search" placeholder="Enter your project title" />
+            </div>
+            <div class="form-group">
+                <label for="description-search">Search by Project Description</label>
+                <input type="text" id="description-search" placeholder="Enter your project description" />
+            </div>
+            <div class="form-group">
+                <label for="status-search">Filter by Status</label>
+                <select id="status-search">
+                    <option value="">All Status</option>
+                    <option value="pending">Pending</option>
+                    <option value="in_progress">In-Progress</option>
+                    <option value="completed">Completed</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="created-date">Created At</label>
+                <input type="date" id="created-date">
+            </div>
+            <div class="filter-actions">
+                <button type="button" id="search-button">Search</button>
+                <button type="button" id="reset-button">Reset</button>
+            </div>
+        </div>
+
+        <div class="details-body">
+            <table id="tasks-table" class="display" data-project-id="{{ $project->id }}">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Description</th>
+                        <th>Status</th>
+                        <th>Created At</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
 
 @endsection
+
+@push('scripts')
+    @vite('resources/js/task-datatables.js')
+@endpush

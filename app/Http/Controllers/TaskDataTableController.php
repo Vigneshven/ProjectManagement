@@ -19,7 +19,7 @@ class TaskDataTableController extends Controller
             'created_at' => 'nullable|date',
         ]);
 
-        $query = $project->tasks();
+        $query = $project->tasks()->withCount('comments');
 
 
         if (isset($validated['title'])) {
@@ -46,7 +46,12 @@ class TaskDataTableController extends Controller
             };
         })->editColumn('created_at', function ($task) {
             return $task->created_at->format('d-m-Y h:i A');
-        })->toJson();
+        })->addColumn('actions', function ($task) {
+            return '<button type="button" class="task-details-btn" data-task-id="' . $task->id . '">
+        Comments ' . $task->comments_count . '
+    </button>';
+        })
+            ->rawColumns(['actions'])->toJson();
 
     }
 }

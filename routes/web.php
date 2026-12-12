@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\ProjectDataTableController;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\TaskController;
 use App\Http\Controllers\TaskDataTableController;
 use Illuminate\Support\Facades\Route;
 
@@ -41,3 +42,9 @@ Route::delete("/projects/{project}", [ProjectController::class, 'destroy'])->nam
 Route::get('/projects-datatable', [ProjectDataTableController::class, 'index']);
 
 Route::get('/projects/{project}/tasks-datatable', [TaskDataTableController::class, 'index']);
+
+// comments loading using nested eager loading
+
+Route::get('/projects/{project}/tasks/{task}', [TaskController::class, 'show']);
+
+

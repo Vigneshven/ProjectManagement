@@ -365,3 +365,14 @@ button {
     padding-top: 20px;
     border-top: 1px solid pink;
 }
+
+/* tasks comment button */
+
+.task-details-btn {
+    text-decoration: none;
+    background-color: #04a399;
+    border-radius: 10px;
+    color: white;
+    padding: 9px;
+    font-weight: bold;
+}

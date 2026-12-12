@@ -83,6 +83,7 @@
                         <th>Description</th>
                         <th>Status</th>
                         <th>Created At</th>
+                        <th>Actions / Comments</th>
                     </tr>
                 </thead>
             </table>

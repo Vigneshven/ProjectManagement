@@ -30,6 +30,16 @@
                 </select>
             </div>
             <div class="form-group">
+                <label for="task-filter">Task Availability</label>
+                <select id="task-filter">
+                    <option value="">All Projects</option>
+                    <option value="has_tasks">Projects with Tasks</option>
+                    <option value="has_no_tasks">Projects Without Tasks</option>
+                    <option value="has_pending_tasks">Projects with Pending Tasks</option>
+                    <option value="has_no_pending_tasks">Projects Without Pending Tasks</option>
+                </select>
+            </div>
+            <div class="form-group">
                 <label for="start-date">Start Date</label>
                 <input type="date" id="start-date">
             </div>
@@ -54,6 +64,8 @@
                             <th>Status</th>
                             <th>Start Date</th>
                             <th>End Date</th>
+                            <th>Total Tasks</th>
+                            <th>Pending Tasks</th>
                             <th>Actions</th>
                         </tr>
                     </thead>

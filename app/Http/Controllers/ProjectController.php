@@ -54,7 +54,9 @@ class ProjectController extends Controller
     public function show(Project $project)
     {
         //
-        $project->load('tasks');
+        $project->load(['tasks'=>function ($query){
+            $query->where('status','pending')->withCount('comments');
+        }]);
         return view('projects.show', compact('project'));
     }
 

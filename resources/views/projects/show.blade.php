@@ -74,6 +74,32 @@
             </div>
         </div>
 
+        <section class="pending-tasks-section">
+            <div class="section-header">
+                <h2>
+                    Pending Tasks ({{ $project->tasks->count() }})
+                </h2>
+            </div>
+            <div class="pending-tasks-grid">
+                @forelse ($project->tasks as $task)
+                    <div class="pending-task-card">
+                        <h3>{{ $task->title }}</h3>
+
+                        <p>
+                            {{ $task->description ?? 'No description available' }}
+                        </p>
+                        <span>{{ ucfirst($task->status) }}</span>
+
+                        <p>{{ $task->comments_count }} Comments</p>
+
+                    </div>
+                @empty
+                    <p>No pending tasks available</p>
+                @endforelse
+
+            </div>
+        </section>
+
         <div class="details-body">
             <table id="tasks-table" class="display" data-project-id="{{ $project->id }}">
                 <thead>

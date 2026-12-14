@@ -136,3 +136,23 @@
 .pending-task-card p:last-child {
     margin-bottom: 0;
 }
+
+.recent-comment-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.recent-comment-item p {
+    margin: 0;
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.recent-comment-item small {
+    white-space: nowrap;
+    color: #777;
+    font-size: 12px;
+}

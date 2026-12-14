@@ -1,0 +1,138 @@
+.details-card {
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 32px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px black;
+    border: 1px dashed;
+}
+
+.details-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid pink;
+}
+
+.details-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: black;
+    margin: 0;
+}
+
+.detail-status {
+    text-transform: uppercase;
+}
+
+.details-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.detail-item {
+    flex: 1;
+}
+
+.detail-label {
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: black;
+    margin-bottom: 0.3rem;
+}
+
+.detail-value {
+    font-size: 16px;
+    color: darkmagenta;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.detail-row {
+    display: flex;
+    gap: 32px;
+}
+
+.btn-back {
+    text-decoration: none;
+    background-color: #04a399;
+    border-radius: 10px;
+    color: white;
+    padding: 9px;
+}
+
+.details-footer {
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid pink;
+}
+
+/* Pending Tasks Section */
+
+.pending-tasks-section {
+    width: 100%;
+    margin-top: 24px;
+}
+
+.pending-tasks-section .section-header {
+    margin-bottom: 16px;
+}
+
+.pending-tasks-section .section-header h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #111827;
+    margin: 0;
+}
+
+.pending-tasks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+}
+
+.pending-task-card {
+    padding: 18px;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.pending-task-card h3 {
+    margin: 0 0 12px;
+    font-size: 17px;
+    color: #111827;
+}
+
+.pending-task-card p {
+    margin: 0 0 12px;
+    font-size: 14px;
+    color: #6b7280;
+    line-height: 1.5;
+}
+
+.pending-task-card span {
+    display: inline-block;
+    padding: 5px 10px;
+    margin-bottom: 12px;
+    border-radius: 20px;
+    background-color: #fef3c7;
+    color: #92400e;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.pending-task-card p:last-child {
+    margin-bottom: 0;
+}

@@ -122,6 +122,7 @@
                     <tr>
                         <th>ID</th>
                         <th>Title</th>
+                        <th>Budget</th>
                         <th>Description</th>
                         <th>Status</th>
                         <th>Created At</th>

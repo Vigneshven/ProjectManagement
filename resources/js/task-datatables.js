@@ -48,6 +48,7 @@ const table = new DataTable('#tasks-table', {
     columns: [
         { data: 'id', name: 'id' },
         { data: 'title', name: 'title' },
+        { data: 'budget', name: 'budget',searchable: false },
         { data: 'description', name: 'description' },
         { data: 'status', name: 'status' },
         { data: 'created_at', name: 'created_at' },

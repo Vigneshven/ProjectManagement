@@ -60,6 +60,7 @@
                         <tr>
                             <th>ID</th>
                             <th>Name</th>
+                            <th>Budget</th>
                             <th>Description</th>
                             <th>Status</th>
                             <th>Start Date</th>

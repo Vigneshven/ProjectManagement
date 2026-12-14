@@ -54,8 +54,25 @@ const table = new DataTable('#projects-table', {
         {data:'status',name:'status'},
         {data:'start_date',name:'start_date'},
         {data:'end_date',name:'end_date'},
-        {data: 'tasks_count', name: 'tasks_count', orderable: false, searchable: false},
-        {data: 'pending_tasks_count', name: 'pending_tasks_count', orderable: false, searchable: false},
+        {data: 'tasks_count', name: 'tasks_count', searchable: false },
+        {data: 'pending_tasks_count', name: 'pending_tasks_count', searchable: false },
+        {data: 'completed_tasks_count', name: 'completed_tasks_count', searchable: false },
+
+        {data: 'tasks_sum_budget', name: 'tasks_sum_budget', searchable: false },
+        {data: 'pending_tasks_budget', name: 'pending_tasks_budget', searchable: false },
+        {data: 'completed_tasks_budget', name: 'completed_tasks_budget', searchable: false },
+
+        {data: 'tasks_avg_budget', name: 'tasks_avg_budget', searchable: false },
+        {data: 'pending_tasks_avg_budget', name: 'pending_tasks_avg_budget', searchable: false },
+        {data: 'completed_tasks_avg_budget', name: 'completed_tasks_avg_budget', searchable: false },
+
+        {data: 'tasks_min_budget', name: 'tasks_min_budget', searchable: false },
+        {data: 'pending_tasks_min_budget', name: 'pending_tasks_min_budget', searchable: false },
+        {data: 'completed_tasks_min_budget', name: 'completed_tasks_min_budget', searchable: false },
+
+        {data: 'tasks_max_budget', name: 'tasks_max_budget', searchable: false },
+        {data: 'pending_tasks_max_budget', name: 'pending_tasks_max_budget', searchable: false },
+        {data: 'completed_tasks_max_budget', name: 'completed_tasks_max_budget', searchable: false },
         {data:'actions',name:'actions',orderable:false,searchable:false},
     ]
 });

@@ -25,8 +25,49 @@ class ProjectDataTableController extends Controller
             'tasks',
             'tasks as pending_tasks_count' => function ($query) {
                 $query->where('status', 'pending');
+            },
+            'tasks as completed_tasks_count' => function ($query) {
+                $query->where('status', 'completed');
             }
         ]);
+
+        $query->withSum('tasks', 'budget');
+
+        $query->withSum([
+            'tasks as pending_tasks_budget' => function ($query) {
+                $query->where('status', 'pending');
+            },
+            'tasks as completed_tasks_budget' => function ($query) {
+                $query->where('status', 'completed');
+            },
+        ], 'budget');
+
+        $query->withAvg('tasks', 'budget')->withAvg([
+            'tasks as pending_tasks_avg_budget' => function ($query) {
+                $query->where('status', 'pending');
+            },
+            'tasks as completed_tasks_avg_budget' => function ($query) {
+                $query->where('status', 'completed');
+            },
+        ], 'budget');
+
+        $query->withMin('tasks', 'budget')->withMin([
+            'tasks as pending_tasks_min_budget' => function ($query) {
+                $query->where('status', 'pending');
+            },
+            'tasks as completed_tasks_min_budget' => function ($query) {
+                $query->where('status', 'completed');
+            },
+        ], 'budget');
+
+        $query->withMax('tasks', 'budget')->withMax([
+            'tasks as pending_tasks_max_budget' => function ($query) {
+                $query->where('status', 'pending');
+            },
+            'tasks as completed_tasks_max_budget' => function ($query) {
+                $query->where('status', 'completed');
+            },
+        ], 'budget');
 
         if (isset($validated['name'])) {
             $query->where('name', 'like', '%' . $validated['name'] . '%');
@@ -76,6 +117,32 @@ class ProjectDataTableController extends Controller
             return $project->tasks_count;
         })->addColumn('pending_tasks_count', function ($project) {
             return $project->pending_tasks_count;
+        })->addColumn('completed_tasks_count', function ($project) {
+            return $project->completed_tasks_count;
+        })->addColumn('tasks_sum_budget', function ($project) {
+            return number_format($project->tasks_sum_budget ?? 0, 2);
+        })->addColumn('pending_tasks_budget', function ($project) {
+            return number_format($project->pending_tasks_budget ?? 0, 2);
+        })->addColumn('completed_tasks_budget', function ($project) {
+            return number_format($project->completed_tasks_budget ?? 0, 2);
+        })->addColumn('tasks_avg_budget', function ($project) {
+            return number_format($project->tasks_avg_budget ?? 0, 2);
+        })->addColumn('pending_tasks_avg_budget', function ($project) {
+            return number_format($project->pending_tasks_avg_budget ?? 0, 2);
+        })->addColumn('completed_tasks_avg_budget', function ($project) {
+            return number_format($project->completed_tasks_avg_budget ?? 0, 2);
+        })->addColumn('tasks_min_budget', function ($project) {
+            return number_format($project->tasks_min_budget ?? 0, 2);
+        })->addColumn('tasks_max_budget', function ($project) {
+            return number_format($project->tasks_max_budget ?? 0, 2);
+        })->addColumn('pending_tasks_min_budget', function ($project) {
+            return number_format($project->pending_tasks_min_budget ?? 0, 2);
+        })->addColumn('pending_tasks_max_budget', function ($project) {
+            return number_format($project->pending_tasks_max_budget ?? 0, 2);
+        })->addColumn('completed_tasks_min_budget', function ($project) {
+            return number_format($project->completed_tasks_min_budget ?? 0, 2);
+        })->addColumn('completed_tasks_max_budget', function ($project) {
+            return number_format($project->completed_tasks_max_budget ?? 0, 2);
         })->addColumn('actions', function ($project) {
             return '
         <div class="actions-btn">

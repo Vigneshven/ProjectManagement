@@ -55,19 +55,46 @@
         </div>
         <div class="table-card">
             <div class="table-layout">
-                <table id="projects-table" style="width: 100%;">
+                <table id="projects-table">
                     <thead>
                         <tr>
-                            <th>ID</th>
-                            <th>Name</th>
-                            <th>Budget</th>
-                            <th>Description</th>
-                            <th>Status</th>
-                            <th>Start Date</th>
-                            <th>End Date</th>
+                            <th rowspan="2">ID</th>
+                            <th rowspan="2">Project</th>
+                            <th rowspan="2">Project Budget</th>
+                            <th rowspan="2">Description</th>
+                            <th rowspan="2">Status</th>
+                            <th rowspan="2">Start Date</th>
+                            <th rowspan="2">End Date</th>
+
+                            <th colspan="3">Task Counts</th>
+                            <th colspan="3">Task Budgets</th>
+                            <th colspan="3">Average Budgets</th>
+                            <th colspan="3">Minimum Budgets</th>
+                            <th colspan="3">Maximum Budgets</th>
+
+                            <th rowspan="2">Actions</th>
+                        </tr>
+
+                        <tr>
                             <th>Total Tasks</th>
                             <th>Pending Tasks</th>
-                            <th>Actions</th>
+                            <th>Completed Tasks</th>
+
+                            <th>Total Budget</th>
+                            <th>Pending Budget</th>
+                            <th>Completed Budget</th>
+
+                            <th>Average Budget</th>
+                            <th>Pending Average</th>
+                            <th>Completed Average</th>
+
+                            <th>Minimum Budget</th>
+                            <th>Pending Minimum</th>
+                            <th>Completed Minimum</th>
+
+                            <th>Maximum Budget</th>
+                            <th>Pending Maximum</th>
+                            <th>Completed Maximum</th>
                         </tr>
                     </thead>
                     <tbody>

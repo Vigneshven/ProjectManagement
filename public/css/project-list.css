@@ -107,7 +107,53 @@
     border-radius: 10px;
     border: 1px solid #e5e7eb;
     padding: 12px;
-    overflow-x: auto;
+    overflow-x: scroll;
+}
+
+.table-layout {
+    width: 100%;
+}
+
+#projects-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 12px;
+}
+
+#projects-table th,
+#projects-table td {
+    padding: 8px 6px;
+    text-align: left;
+    vertical-align: middle;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+#projects-table th:nth-child(1),
+#projects-table td:nth-child(1) {
+    width: 42px;
+}
+
+#projects-table th:nth-child(5),
+#projects-table td:nth-child(5) {
+    width: 85px;
+}
+
+#projects-table th:nth-child(6),
+#projects-table td:nth-child(6),
+#projects-table th:nth-child(7),
+#projects-table td:nth-child(7),
+#projects-table th:nth-child(8),
+#projects-table td:nth-child(8) {
+    width: 86px;
+}
+
+#projects-table th:last-child,
+#projects-table td:last-child {
+    width: 150px;
+    white-space: nowrap;
 }
 
 .actions-btn {

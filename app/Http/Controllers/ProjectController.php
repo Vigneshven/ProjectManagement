@@ -10,10 +10,23 @@ class ProjectController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
         //
-        $projects = Project::all();
+
+        $query = Project::query();
+
+        if ($request->filter === 'has_tasks') {
+            $query->has('tasks');
+        }
+
+        if ($request->filter === 'has_pending_tasks') {
+            $query->whereHas('tasks', function ($query) {
+                $query->where('status', 'pending');
+            });
+        }
+
+        $projects = $query->get();
 
         return view('projects.index', compact('projects'));
     }

@@ -26,6 +26,7 @@ const table = new DataTable('#projects-table', {
             const status = document.querySelector("#status-search").value;
             const startDate = document.querySelector("#start-date").value;
             const endDate = document.querySelector("#end-date").value;
+            const taskFilter = document.querySelector("#task-filter").value;
 
             if(name){
                 request.name = name;
@@ -39,6 +40,9 @@ const table = new DataTable('#projects-table', {
             if(endDate){
                 request.end_date = endDate;
             }
+            if(taskFilter){
+                request.filter=taskFilter;
+            }
         },
     },
 
@@ -49,6 +53,8 @@ const table = new DataTable('#projects-table', {
         {data:'status',name:'status'},
         {data:'start_date',name:'start_date'},
         {data:'end_date',name:'end_date'},
+        {data: 'tasks_count', name: 'tasks_count', orderable: false, searchable: false},
+        {data: 'pending_tasks_count', name: 'pending_tasks_count', orderable: false, searchable: false},
         {data:'actions',name:'actions',orderable:false,searchable:false},
     ]
 });
@@ -81,6 +87,7 @@ document.querySelector("#reset-button").addEventListener('click',()=>{
     document.querySelector("#status-search").value='';
     document.querySelector("#start-date").value='';
     document.querySelector("#end-date").value='';
+    document.querySelector("#task-filter").value = '';
     startDateInput.value = '';
     endDateInput.value = '';
 

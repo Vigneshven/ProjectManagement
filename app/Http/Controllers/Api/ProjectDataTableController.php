@@ -15,10 +15,18 @@ class ProjectDataTableController extends Controller
         $validated = $request->validate([
             'name' => 'nullable|string|max:100',
             'status' => 'nullable|in:pending,in_progress,completed',
-            'start_date' => 'nullable|date|before_or_equal:end_date',
+            'start_date' => 'nullable|date',
             'end_date' => 'nullable|date|after_or_equal:start_date',
+            'filter' => 'nullable|in:has_tasks,has_no_tasks,has_pending_tasks,has_no_pending_tasks',
         ]);
         $query = Project::query();
+
+        $query->withCount([
+            'tasks',
+            'tasks as pending_tasks_count' => function ($query) {
+                $query->where('status', 'pending');
+            }
+        ]);
 
         if (isset($validated['name'])) {
             $query->where('name', 'like', '%' . $validated['name'] . '%');
@@ -36,6 +44,25 @@ class ProjectDataTableController extends Controller
             $query->whereDate('end_date', $validated['end_date']);
         }
 
+        if (isset($validated['filter'])) {
+            if ($validated['filter'] === 'has_tasks') {
+                $query->has('tasks');
+            }
+            if ($validated['filter'] === 'has_no_tasks') {
+                $query->doesntHave('tasks');
+            }
+            if ($validated['filter'] === 'has_pending_tasks') {
+                $query->whereHas('tasks', function ($query) {
+                    $query->where('status', 'pending');
+                });
+            }
+            if ($validated['filter'] === 'has_no_pending_tasks') {
+                $query->whereDoesntHave('tasks', function ($query) {
+                    $query->where('status', 'pending');
+                });
+            }
+        }
+
         return DataTables::eloquent($query)->editColumn('status', function ($project) {
             return match ($project->status) {
                 'pending' => 'Pending',
@@ -43,6 +70,10 @@ class ProjectDataTableController extends Controller
                 'completed' => 'Completed',
                 default => $project->status,
             };
+        })->addColumn('tasks_count', function ($project) {
+            return $project->tasks_count;
+        })->addColumn('pending_tasks_count', function ($project) {
+            return $project->pending_tasks_count;
         })->addColumn('actions', function ($project) {
             return '
         <div class="actions-btn">

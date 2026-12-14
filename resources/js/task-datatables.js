@@ -87,7 +87,7 @@ function openTaskDrawer() {
     overlay.classList.add('open');
 }
 
-document.querySelector('#tasks-table').addEventListener('click', async (event) => {
+document.addEventListener('click', async (event) => {
     const button = event.target.closest('.task-details-btn');
 
     if(!button){

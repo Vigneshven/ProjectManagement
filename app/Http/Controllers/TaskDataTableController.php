@@ -46,6 +46,8 @@ class TaskDataTableController extends Controller
             };
         })->editColumn('created_at', function ($task) {
             return $task->created_at->format('d-m-Y h:i A');
+        })->editColumn('budget', function ($task) {
+            return number_format($task->budget ?? 0, 2);
         })->addColumn('actions', function ($task) {
             return '<button type="button" class="task-details-btn" data-task-id="' . $task->id . '">
         Comments ' . $task->comments_count . '

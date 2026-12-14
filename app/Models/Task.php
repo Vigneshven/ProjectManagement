@@ -13,6 +13,7 @@ class Task extends Model
         'title',
         'description',
         'status',
+        'budget',
     ];
 
     public function project()

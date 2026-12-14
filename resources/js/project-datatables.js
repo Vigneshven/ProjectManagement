@@ -49,6 +49,7 @@ const table = new DataTable('#projects-table', {
     columns:[
         {data:'id',name:'id'},
         {data:'name',name:'name'},
+        {data:'budget',name:'budget'},
         {data:'description',name:'description'},
         {data:'status',name:'status'},
         {data:'start_date',name:'start_date'},

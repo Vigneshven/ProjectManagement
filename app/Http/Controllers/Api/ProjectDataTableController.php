@@ -70,6 +70,8 @@ class ProjectDataTableController extends Controller
                 'completed' => 'Completed',
                 default => $project->status,
             };
+        })->editColumn('budget', function ($project) {
+            return number_format($project->budget ?? 0, 2);
         })->addColumn('tasks_count', function ($project) {
             return $project->tasks_count;
         })->addColumn('pending_tasks_count', function ($project) {

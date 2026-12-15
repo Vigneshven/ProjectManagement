@@ -21,6 +21,20 @@ class ProjectDataTableController extends Controller
         ]);
         $query = Project::query();
 
+        $query->withExists('tasks');
+
+        $query->withExists([
+            'tasks as pending_tasks_exists' => function ($query) {
+                $query->where('status', 'pending');
+            }
+        ]);
+
+        $query->withExists([
+            'tasks as completed_tasks_exists' => function ($query) {
+                $query->where('status', 'completed');
+            }
+        ]);
+
         $query->withCount([
             'tasks',
             'tasks as pending_tasks_count' => function ($query) {
@@ -143,6 +157,12 @@ class ProjectDataTableController extends Controller
             $query->orderBy('pending_tasks_max_budget', $order);
         })->orderColumn('completed_tasks_max_budget', function ($query, $order) {
             $query->orderBy('completed_tasks_max_budget', $order);
+        })->orderColumn('tasks_exists', function ($query, $order) {
+            $query->orderBy('tasks_exists', $order);
+        })->orderColumn('pending_tasks_exists', function ($query, $order) {
+            $query->orderBy('pending_tasks_exists', $order);
+        })->orderColumn('completed_tasks_exists', function ($query, $order) {
+            $query->orderBy('completed_tasks_exists', $order);
         })->addColumn('tasks_count', function ($project) {
             return $project->tasks_count ?? 0;
         })->addColumn('pending_tasks_count', function ($project) {
@@ -173,6 +193,12 @@ class ProjectDataTableController extends Controller
             return number_format($project->pending_tasks_max_budget ?? 0, 2);
         })->addColumn('completed_tasks_max_budget', function ($project) {
             return number_format($project->completed_tasks_max_budget ?? 0, 2);
+        })->addColumn('tasks_exists', function ($project) {
+            return $project->tasks_exists ? 'Yes' : 'No';
+        })->addColumn('pending_tasks_exists', function ($project) {
+            return $project->pending_tasks_exists ? 'Yes' : 'No';
+        })->addColumn('completed_tasks_exists', function ($project) {
+            return $project->completed_tasks_exists ? 'Yes' : 'No';
         })->addColumn('actions', function ($project) {
             return '
         <div class="actions-btn">

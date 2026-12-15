@@ -52,3 +52,7 @@ Route::get('/projects/{project}/tasks/{task}', [TaskController::class, 'show']);
 Route::post('/projects/{project}/tasks', [ProjectController::class, 'storeTask'])
     ->name('projects.tasks.store');
 
+// bulk task
+
+Route::post('/projects/{project}/tasks/bulk', [ProjectController::class, 'storeBulkTasks'])
+    ->name('projects.tasks.bulk.store');

@@ -99,6 +99,22 @@ class ProjectController extends Controller
             ->with('success', 'Task created successfully!');
     }
 
+    public function storeBulkTasks(Request $request, Project $project)
+    {
+        $validated = $request->validate([
+            'tasks' => 'required|array|min:1',
+            'tasks.*.title' => 'required|string|max:100',
+            'tasks.*.description' => 'nullable|string',
+            'tasks.*.status' => 'required|in:pending,in_progress,completed',
+            'tasks.*.budget' => 'nullable|numeric|min:0',
+        ]);
+
+        $project->tasks()->createMany($validated['tasks']);
+
+        return redirect()->route('projects.show', $project)
+            ->with('success', 'Task created successfully!');
+    }
+
     /**
      * Show the form for editing the specified resource.
      */

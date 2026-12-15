@@ -114,7 +114,31 @@ class ProjectController extends Controller
         return redirect()->route('projects.show', $project)
             ->with('success', 'Task created successfully!');
     }
+    /**
+     * Show the form for editing the specified task.
+     */
+    public function editTask(Project $project, $task)
+    {
+        $task = $project->tasks()->findOrFail($task);
 
+        return response()->json($task);
+    }
+
+    public function updateTask(Request $request, Project $project, $task)
+    {
+        $task = $project->tasks()->findOrFail($task);
+
+        $validated = $request->validate([
+            'title' => 'required|string|max:100',
+            'description' => 'nullable|string',
+            'status' => 'required|in:pending,in_progress,completed',
+            'budget' => 'nullable|numeric|min:0',
+        ]);
+
+        $task->update($validated);
+
+        return redirect()->route('projects.show', $project)->with('success', 'Task updated successfully');
+    }
     /**
      * Show the form for editing the specified resource.
      */

@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="{{ asset('css/task-drawer.css') }}">
     <link rel="stylesheet" href="{{ asset('css/project-add-task.css') }}">
     <link rel="stylesheet" href="{{ asset('css/project-bulk-task.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/project-edit-task.css') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         * {

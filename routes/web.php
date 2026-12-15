@@ -56,3 +56,11 @@ Route::post('/projects/{project}/tasks', [ProjectController::class, 'storeTask']
 
 Route::post('/projects/{project}/tasks/bulk', [ProjectController::class, 'storeBulkTasks'])
     ->name('projects.tasks.bulk.store');
+
+// edit task
+
+Route::get('/projects/{project}/tasks/{task}/edit', [ProjectController::class, 'editTask'])
+    ->name('projects.tasks.edit');
+
+Route::put('/projects/{project}/tasks/{task}', [ProjectController::class, 'updateTask'])
+    ->name('projects.tasks.update');

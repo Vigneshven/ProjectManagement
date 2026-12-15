@@ -49,11 +49,23 @@ class TaskDataTableController extends Controller
         })->editColumn('budget', function ($task) {
             return number_format($task->budget ?? 0, 2);
         })->addColumn('actions', function ($task) {
-            return '<button type="button" class="task-details-btn" data-task-id="' . $task->id . '">
-        Comments ' . $task->comments_count . '
-    </button>';
-        })
-            ->rawColumns(['actions'])->toJson();
-
+            return '
+            <button
+              type="button"
+              class="edit-task-btn"
+              data-task-id="' . $task->id . '"
+              data-title="' . e($task->title) . '"
+              data-description="' . e($task->description) . '"
+              data-status="' . e($task->status) . '"
+              data-budget="' . e($task->budget) . '"
+            >
+                Edit
+            </button>
+            <button type="button" class="task-details-btn" data-task-id="' . $task->id . '">
+                  Comments ' . $task->comments_count . '
+            </button>
+            '
+            ;
+        })->rawColumns(['actions'])->toJson();
     }
 }

@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="{{ asset('css/project-form.css') }}">
     <link rel="stylesheet" href="{{ asset('css/project-details.css') }}">
     <link rel="stylesheet" href="{{ asset('css/task-drawer.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/project-add-task.css') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         * {

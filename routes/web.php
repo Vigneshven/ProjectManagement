@@ -47,4 +47,8 @@ Route::get('/projects/{project}/tasks-datatable', [TaskDataTableController::clas
 
 Route::get('/projects/{project}/tasks/{task}', [TaskController::class, 'show']);
 
+// tasks
+
+Route::post('/projects/{project}/tasks', [ProjectController::class, 'storeTask'])
+    ->name('projects.tasks.store');
 

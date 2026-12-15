@@ -84,6 +84,21 @@ class ProjectController extends Controller
         return view('projects.show', compact('project'));
     }
 
+    public function storeTask(Request $request, Project $project)
+    {
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'status' => 'required|in:pending,in_progress,completed',
+            'budget' => 'nullable|numeric|min:0',
+        ]);
+
+        $project->tasks()->create($validated);
+
+        return redirect()->route('projects.show', $project)
+            ->with('success', 'Task created successfully!');
+    }
+
     /**
      * Show the form for editing the specified resource.
      */

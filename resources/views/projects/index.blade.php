@@ -65,6 +65,9 @@
                             <th rowspan="2">Status</th>
                             <th rowspan="2">Start Date</th>
                             <th rowspan="2">End Date</th>
+                            <th rowspan="2">Has Task</th>
+                            <th rowspan="2">Has Pending Task</th>
+                            <th rowspan="2">Has Completed Task</th>
 
                             <th colspan="3">Task Counts</th>
                             <th colspan="3">Task Budgets</th>

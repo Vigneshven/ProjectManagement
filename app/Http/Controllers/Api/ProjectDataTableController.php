@@ -113,12 +113,42 @@ class ProjectDataTableController extends Controller
             };
         })->editColumn('budget', function ($project) {
             return number_format($project->budget ?? 0, 2);
+        })->orderColumn('tasks_count', function ($query, $order) {
+            $query->orderBy('tasks_count', $order);
+        })->orderColumn('pending_tasks_count', function ($query, $order) {
+            $query->orderBy('pending_tasks_count', $order);
+        })->orderColumn('completed_tasks_count', function ($query, $order) {
+            $query->orderBy('completed_tasks_count', $order);
+        })->orderColumn('tasks_sum_budget', function ($query, $order) {
+            $query->orderBy('tasks_sum_budget', $order);
+        })->orderColumn('pending_tasks_budget', function ($query, $order) {
+            $query->orderBy('pending_tasks_budget', $order);
+        })->orderColumn('completed_tasks_budget', function ($query, $order) {
+            $query->orderBy('completed_tasks_budget', $order);
+        })->orderColumn('tasks_avg_budget', function ($query, $order) {
+            $query->orderBy('tasks_avg_budget', $order);
+        })->orderColumn('pending_tasks_avg_budget', function ($query, $order) {
+            $query->orderBy('pending_tasks_avg_budget', $order);
+        })->orderColumn('completed_tasks_avg_budget', function ($query, $order) {
+            $query->orderBy('completed_tasks_avg_budget', $order);
+        })->orderColumn('tasks_min_budget', function ($query, $order) {
+            $query->orderBy('tasks_min_budget', $order);
+        })->orderColumn('pending_tasks_min_budget', function ($query, $order) {
+            $query->orderBy('pending_tasks_min_budget', $order);
+        })->orderColumn('completed_tasks_min_budget', function ($query, $order) {
+            $query->orderBy('completed_tasks_min_budget', $order);
+        })->orderColumn('tasks_max_budget', function ($query, $order) {
+            $query->orderBy('tasks_max_budget', $order);
+        })->orderColumn('pending_tasks_max_budget', function ($query, $order) {
+            $query->orderBy('pending_tasks_max_budget', $order);
+        })->orderColumn('completed_tasks_max_budget', function ($query, $order) {
+            $query->orderBy('completed_tasks_max_budget', $order);
         })->addColumn('tasks_count', function ($project) {
-            return $project->tasks_count;
+            return $project->tasks_count ?? 0;
         })->addColumn('pending_tasks_count', function ($project) {
-            return $project->pending_tasks_count;
+            return $project->pending_tasks_count ?? 0;
         })->addColumn('completed_tasks_count', function ($project) {
-            return $project->completed_tasks_count;
+            return $project->completed_tasks_count ?? 0;
         })->addColumn('tasks_sum_budget', function ($project) {
             return number_format($project->tasks_sum_budget ?? 0, 2);
         })->addColumn('pending_tasks_budget', function ($project) {
@@ -133,14 +163,14 @@ class ProjectDataTableController extends Controller
             return number_format($project->completed_tasks_avg_budget ?? 0, 2);
         })->addColumn('tasks_min_budget', function ($project) {
             return number_format($project->tasks_min_budget ?? 0, 2);
-        })->addColumn('tasks_max_budget', function ($project) {
-            return number_format($project->tasks_max_budget ?? 0, 2);
         })->addColumn('pending_tasks_min_budget', function ($project) {
             return number_format($project->pending_tasks_min_budget ?? 0, 2);
-        })->addColumn('pending_tasks_max_budget', function ($project) {
-            return number_format($project->pending_tasks_max_budget ?? 0, 2);
         })->addColumn('completed_tasks_min_budget', function ($project) {
             return number_format($project->completed_tasks_min_budget ?? 0, 2);
+        })->addColumn('tasks_max_budget', function ($project) {
+            return number_format($project->tasks_max_budget ?? 0, 2);
+        })->addColumn('pending_tasks_max_budget', function ($project) {
+            return number_format($project->pending_tasks_max_budget ?? 0, 2);
         })->addColumn('completed_tasks_max_budget', function ($project) {
             return number_format($project->completed_tasks_max_budget ?? 0, 2);
         })->addColumn('actions', function ($project) {

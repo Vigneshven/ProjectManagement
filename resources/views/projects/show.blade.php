@@ -26,6 +26,7 @@
     </div>
     @include('projects.partials.task-drawer')
     @include('projects.partials.edit-task-modal')
+    @include('projects.partials.delete-task-modal')
 
 @endsection
 
@@ -35,6 +36,7 @@
         'resources/js/task-drawer.js',
         'resources/js/task-model.js',
         'resources/js/bulk-task.js',
-        'resources/js/edit-task.js'
+        'resources/js/edit-task.js',
+        'resources/js/delete-task.js'
     ])
 @endpush

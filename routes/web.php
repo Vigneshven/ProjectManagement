@@ -64,3 +64,6 @@ Route::get('/projects/{project}/tasks/{task}/edit', [ProjectController::class, '
 
 Route::put('/projects/{project}/tasks/{task}', [ProjectController::class, 'updateTask'])
     ->name('projects.tasks.update');
+
+Route::delete('/projects/{project}/tasks/{task}', [ProjectController::class, 'destroyTask'])
+    ->name('projects.tasks.destroy');

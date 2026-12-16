@@ -61,6 +61,14 @@ class TaskDataTableController extends Controller
             >
                 Edit
             </button>
+            <button
+               type="button"
+               class="delete-task-btn"
+               data-task-id="' . $task->id . '"
+               data-task-title="' . e($task->title) . '"
+            >
+               Delete
+            </button>
             <button type="button" class="task-details-btn" data-task-id="' . $task->id . '">
                   Comments ' . $task->comments_count . '
             </button>

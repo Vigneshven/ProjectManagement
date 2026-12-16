@@ -180,4 +180,17 @@ class ProjectController extends Controller
 
         return redirect()->route('projects.index')->with('success', 'Project Deleted Successfully');
     }
+    /**
+     * Remove the specified resource(task) from storage.
+     */
+
+    public function destroyTask(Project $project, $task)
+    {
+        $task = $project->tasks()->findOrFail($task);
+
+        $task->delete();
+
+        return redirect()->route('projects.show', $project)->with('success', 'Task deleted successfully');
+    }
+
 }

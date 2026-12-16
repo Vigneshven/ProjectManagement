@@ -19,7 +19,7 @@ class ProjectDataTableController extends Controller
             'end_date' => 'nullable|date|after_or_equal:start_date',
             'filter' => 'nullable|in:has_tasks,has_no_tasks,has_pending_tasks,has_no_pending_tasks',
         ]);
-        $query = Project::query();
+        $query = auth()->user()->projects();
 
         $query->withExists('tasks');
 

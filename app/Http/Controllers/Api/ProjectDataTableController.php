@@ -88,7 +88,7 @@ class ProjectDataTableController extends Controller
         }
 
         if (isset($validated['status'])) {
-            $query->where('status', $validated['status']);
+            $query->byStatus($validated['status']);
         }
 
         if (isset($validated['start_date'])) {
@@ -127,6 +127,10 @@ class ProjectDataTableController extends Controller
             };
         })->editColumn('budget', function ($project) {
             return number_format($project->budget ?? 0, 2);
+        })->editColumn('start_date', function ($project) {
+            return $project->start_date?->format('d-m-Y');
+        })->editColumn('end_date', function ($project) {
+            return $project->end_date?->format('d-m-Y');
         })->orderColumn('tasks_count', function ($query, $order) {
             $query->orderBy('tasks_count', $order);
         })->orderColumn('pending_tasks_count', function ($query, $order) {

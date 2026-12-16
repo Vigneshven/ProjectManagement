@@ -12,7 +12,7 @@
             <div class="form-group">
                 <label for="edit-task-title">Title</label>
                 <input type="text" id="edit-task-title" name="title">
-                <small id="task-title-error" class="error-message"></small>
+                <small id="edit-task-title-error" class="error-message"></small>
             </div>
             <div class="form-group">
                 <label for="edit-task-description">Description</label>

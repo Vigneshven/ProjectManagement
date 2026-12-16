@@ -11,7 +11,7 @@ const editTaskBudget = document.getElementById('edit-task-budget');
 const tasksTable = document.getElementById('tasks-table');
 const projectId = tasksTable.dataset.projectId;
 
-const taskTitleError = document.getElementById('task-title-error');
+const taskTitleError = document.getElementById('edit-task-title-error');
 
 tasksTable.addEventListener('click', function (event) {
     const editButton = event.target.closest('.edit-task-btn');

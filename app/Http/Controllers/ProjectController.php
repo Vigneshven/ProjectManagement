@@ -14,8 +14,7 @@ class ProjectController extends Controller
     public function index(Request $request)
     {
         //
-
-        $query = Project::query();
+        $query = auth()->user()->projects();
 
         if ($request->filled('status')) {
             $query->byStatus($request->status);
@@ -72,6 +71,8 @@ class ProjectController extends Controller
     public function show(Project $project)
     {
         //
+        $this->authorize('view', $project);
+
         $project->load([
             'tasks' => function ($query) {
                 $query->where('status', 'pending')->withCount([
@@ -152,6 +153,8 @@ class ProjectController extends Controller
     public function edit(Project $project)
     {
         //
+        $this->authorize('update', $project);
+
         return view('projects.edit', compact('project'));
     }
 
@@ -161,6 +164,8 @@ class ProjectController extends Controller
     public function update(Request $request, Project $project)
     {
         //
+
+        $this->authorize('update', $project);
 
         $validated = $request->validate([
             'name' => 'required|string|max:100',
@@ -183,6 +188,9 @@ class ProjectController extends Controller
     public function destroy(Project $project)
     {
         //
+
+        $this->authorize('delete', $project);
+
         $project->delete();
 
         return redirect()->route('projects.index')->with('success', 'Project Deleted Successfully');

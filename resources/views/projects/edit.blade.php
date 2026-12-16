@@ -42,7 +42,8 @@
             <div class="form-row">
                 <div class="form-group">
                     <label for="start_date">Start Date: </label>
-                    <input type="date" name="start_date" value="{{ old('start_date', $project->start_date) }}" />
+                    <input type="date" name="start_date"
+                        value="{{ old('start_date', $project->start_date?->format('Y-m-d')) }}" />
                     @error('start_date')
                         <span class="error-text">{{ $message }}</span>
                     @enderror
@@ -50,14 +51,15 @@
 
                 <div class="form-group">
                     <label for="end_date">End Date: </label>
-                    <input type="date" name="end_date" value="{{ old('end_date', $project->end_date) }}" />
+                    <input type="date" name="end_date"
+                        value="{{ old('end_date', $project->end_date?->format('Y-m-d')) }}" />
                     @error('end_date')
                         <span class="error-text">{{ $message }}</span>
                     @enderror
                 </div>
             </div>
             <div class="form-action">
-                <button type="submit">Update Project</button>
+                <button type="submit" class="update-project-btn">Update Project</button>
             </div>
         </form>
     </div>

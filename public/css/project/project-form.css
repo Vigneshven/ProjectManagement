@@ -86,3 +86,19 @@
     color: #dc2626;
     margin-top: 2px;
 }
+
+.update-project-btn {
+    height: 38px;
+    padding: 0 16px;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.2s ease;
+}
+
+.update-project-btn {
+    background-color: #4057af;
+    color: #ffffff;
+}

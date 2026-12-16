@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Project;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class ProjectController extends Controller
 {
@@ -113,7 +114,9 @@ class ProjectController extends Controller
             'tasks.*.budget' => 'nullable|numeric|min:0',
         ]);
 
-        $project->tasks()->createMany($validated['tasks']);
+        DB::transaction(function () use ($project, $validated) {
+            $project->tasks()->createMany($validated['tasks']);
+        });
 
         return redirect()->route('projects.show', $project)
             ->with('success', 'Task created successfully!');

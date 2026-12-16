@@ -19,10 +19,17 @@ class Project extends Model
         'budget',
     ];
 
-    public function name():Attribute{
+    protected $casts = [
+        'start_date' => 'date',
+        'end_date' => 'date',
+        'budget' => 'decimal:2',
+    ];
+
+    public function name(): Attribute
+    {
         return Attribute::make(
-            get: fn(string $value)=>ucwords($value),
-            set: fn(string $value)=>strtolower(trim($value)),
+            get: fn(string $value) => ucwords($value),
+            set: fn(string $value) => strtolower(trim($value)),
         );
     }
 

@@ -71,7 +71,6 @@ class ProjectController extends Controller
     public function show(Project $project)
     {
         //
-        $this->authorize('view', $project);
 
         $project->load([
             'tasks' => function ($query) {
@@ -153,7 +152,6 @@ class ProjectController extends Controller
     public function edit(Project $project)
     {
         //
-        $this->authorize('update', $project);
 
         return view('projects.edit', compact('project'));
     }
@@ -165,7 +163,6 @@ class ProjectController extends Controller
     {
         //
 
-        $this->authorize('update', $project);
 
         $validated = $request->validate([
             'name' => 'required|string|max:100',
@@ -189,7 +186,6 @@ class ProjectController extends Controller
     {
         //
 
-        $this->authorize('delete', $project);
 
         $project->delete();
 

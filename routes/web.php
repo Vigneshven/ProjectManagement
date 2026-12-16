@@ -50,13 +50,15 @@ Route::middleware('auth')->group(function () {
 
     Route::post("/projects", [ProjectController::class, 'store'])->name('projects.store');
 
-    Route::get("/projects/{project}", [ProjectController::class, 'show'])->name('projects.show');
+    Route::get("/projects/{project}", [ProjectController::class, 'show'])->middleware('can:view,project')->name('projects.show');
 
-    Route::get("/projects/{project}/edit", [ProjectController::class, 'edit'])->name('projects.edit');
+    Route::middleware('can:update,project')->group(function () {
+        Route::get("/projects/{project}/edit", [ProjectController::class, 'edit'])->name('projects.edit');
 
-    Route::put("/projects/{project}", [ProjectController::class, 'update'])->name('projects.update');
+        Route::put("/projects/{project}", [ProjectController::class, 'update'])->name('projects.update');
+    });
 
-    Route::delete("/projects/{project}", [ProjectController::class, 'destroy'])->name('projects.destroy');
+    Route::delete("/projects/{project}", [ProjectController::class, 'destroy'])->middleware('can:delete,project')->name('projects.destroy');
 
     // yajra datatables endpoints
 

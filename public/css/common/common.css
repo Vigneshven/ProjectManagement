@@ -19,3 +19,18 @@ form button[type="submit"]:hover {
 form button[type="submit"]:active {
     background-color: #3730a3;
 }
+
+.auth-btn {
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px 16px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: #ffffff;
+    background-color: #4f46e5;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background-color 0.15s ease;
+}

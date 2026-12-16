@@ -101,7 +101,12 @@
         </h1>
         <nav id="navbar">
             <a href="/">Home</a> | <a href="/about">About</a> | <a href="/projects">Projects</a>
+            @guest
+                <a href="{{route('register')}}"><span class="auth-btn">Register</span></a>
+                <a href="{{route('login')}}"><span class="auth-btn">Login</span></a>
+            @endguest
             @auth
+                <span>Welcome, {{auth()->user()->name}}</span>
                 <form action="{{ route('logout') }}" method="POST">
                     @csrf
                     <button type="submit" class="logout-btn">Logout</button>

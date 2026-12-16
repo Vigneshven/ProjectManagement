@@ -5,14 +5,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'My Website')</title>
-    <link rel="stylesheet" href="{{ asset('css/project-list.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/project-form.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/project-details.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/task-drawer.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/project-add-task.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/project-bulk-task.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/project-edit-task.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/project-delete-task.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/project/project-list.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/project/project-form.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/project/project-details.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/task/task-drawer.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/project/project-add-task.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/project/project-bulk-task.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/project/project-edit-task.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/project/project-delete-task.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/common/common.css') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         * {
@@ -100,6 +101,12 @@
         </h1>
         <nav id="navbar">
             <a href="/">Home</a> | <a href="/about">About</a> | <a href="/projects">Projects</a>
+            @auth
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+                    <button type="submit" class="logout-btn">Logout</button>
+                </form>
+            @endauth
         </nav>
     </div>
     <main>

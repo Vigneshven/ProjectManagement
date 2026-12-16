@@ -20,11 +20,11 @@
         <div class="detail-row">
             <div class="detail-item">
                 <span class="detail-label">Project Start Date</span>
-                <p class="detail-value">{{ $project->start_date }}</p>
+                <p class="detail-value">{{ $project->start_date?->format('d-m-Y') }}</p>
             </div>
             <div class="detail-item">
                 <span class="detail-label">Project End Date</span>
-                <p class="detail-value">{{ $project->end_date }}</p>
+                <p class="detail-value">{{ $project->end_date?->format('d-m-Y') }}</p>
             </div>
         </div>
 

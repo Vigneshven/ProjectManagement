@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -31,6 +32,16 @@ class Project extends Model
             get: fn(string $value) => ucwords($value),
             set: fn(string $value) => strtolower(trim($value)),
         );
+    }
+
+    protected function scopeCompleted(Builder $query): void
+    {
+        $query->where('status', 'completed');
+    }
+
+    protected function scopeByStatus(Builder $query, string $status): void
+    {
+        $query->where('status', $status);
     }
 
     public function detail()

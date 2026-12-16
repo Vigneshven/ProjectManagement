@@ -16,6 +16,10 @@ class ProjectController extends Controller
 
         $query = Project::query();
 
+        if ($request->filled('status')) {
+            $query->byStatus($request->status);
+        }
+
         if ($request->filter === 'has_tasks') {
             $query->has('tasks');
         }

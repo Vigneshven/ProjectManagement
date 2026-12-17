@@ -96,11 +96,21 @@
 
 <body>
     <div id="header">
-        <h1>
-            Project Manager
-        </h1>
+        <div>
+            <h1>Project Manager</h1>
+            @cannot('admin-access')
+
+            <p>User Access</p>
+
+            @else
+
+            <p>Admin Access</p>
+
+            @endcannot
+        </div>
         <nav id="navbar">
-            <a href="/">Home</a> | <a href="/about">About</a> | <a href="/projects">Projects</a>
+            @can('admin-access') <a href="/admin/dashboard">DashBoard</a> |
+            @endcan <a href="/">Home</a> | <a href="/about">About</a> | <a href="/projects">Projects</a>
             @guest
                 <a href="{{route('register')}}"><span class="auth-btn">Register</span></a>
                 <a href="{{route('login')}}"><span class="auth-btn">Login</span></a>

@@ -9,6 +9,11 @@
             <div>
                 <h1>All Projects</h1>
                 <p>Manage your project by Edit and View</p>
+                @canany(['admin-access', 'view-projects'])
+                    <p><span style="font-weight: bold;">Note:</span>You have access to the project workspace</p>
+                @else
+                    <p><span style="font-weight: bold;">Note:</span>You don't have access to the project workspace</p>
+                @endcanany
             </div>
             <a href="{{ route('projects.create') }}" class="btn-create">Create Project</a>
         </div>

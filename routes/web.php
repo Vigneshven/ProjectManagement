@@ -42,6 +42,12 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
+
+    Route::get('/admin/dashboard', function () {
+        return view('admin.dashboard');
+    })->middleware('can:admin-access');
+
+
     Route::view('/projects-datatable', 'projects.datatables');
 
     Route::get("/projects", [ProjectController::class, 'index'])->name('projects.index');
@@ -50,7 +56,7 @@ Route::middleware('auth')->group(function () {
 
     Route::post("/projects", [ProjectController::class, 'store'])->name('projects.store');
 
-    Route::get("/projects/{project}", [ProjectController::class, 'show'])->middleware('can:view,project')->name('projects.show');
+    Route::get("/proj->role;ects/{project}", [ProjectController::class, 'show'])->middleware('can:view,project')->name('projects.show');
 
     Route::middleware('can:update,project')->group(function () {
         Route::get("/projects/{project}/edit", [ProjectController::class, 'edit'])->name('projects.edit');

@@ -25,7 +25,14 @@
 
             <div>
                 <label for="password">Password</label>
-                <input type="password" id="password" name="password" />
+                <div class="password-wrapper">
+                    <input type="password" id="password" name="password" class="password-field"
+                        placeholder="Enter password">
+                    <button type="button" id="toggle-password" class="toggle-btn">
+                        <x-heroicon-o-eye id="icon-eye" class="eye-icon" />
+                        <x-heroicon-o-eye-slash id="icon-eye-slash" class="eye-icon hidden" />
+                    </button>
+                </div>
                 @error('password')
                     <small>{{ $message }}</small>
                 @enderror
@@ -33,7 +40,15 @@
 
             <div>
                 <label for="password_confirmation">Confirm Password</label>
-                <input type="password" id="password_confirmation" name="password_confirmation" />
+                <!-- <input type="password" id="password_confirmation" name="password_confirmation" /> -->
+                <div class="password-wrapper">
+                    <input type="password" id="password_confirmation" name="password_confirmation" class="password-field"
+                        placeholder="Re-Enter password">
+                    <button type="button" id="toggle-confirm-password" class="toggle-btn">
+                        <x-heroicon-o-eye id="confirm-icon-eye" class="eye-icon" />
+                        <x-heroicon-o-eye-slash id="confirm-icon-eye-slash" class="eye-icon hidden" />
+                    </button>
+                </div>
                 @error('password_confirmation')
                     <small>{{ $message }}</small>
                 @enderror
@@ -49,3 +64,7 @@
     </div>
 
 @endsection
+
+@push('scripts')
+    @vite('resources/js/auth.js')
+@endpush

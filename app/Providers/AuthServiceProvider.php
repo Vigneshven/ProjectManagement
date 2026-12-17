@@ -26,5 +26,9 @@ class AuthServiceProvider extends ServiceProvider
         Gate::define('view-projects', function ($user) {
             return $user->projects()->exists();
         });
+
+        Gate::define('admin-access', function ($user) {
+            return $user->role === 'admin';
+        });
     }
 }

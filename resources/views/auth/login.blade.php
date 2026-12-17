@@ -16,19 +16,31 @@
             </div>
             <div>
                 <label for="password">Password</label>
-                <input type="password" id="password" name="password" />
+                <div class="password-wrapper">
+                    <input type="password" id="password" name="password" class="password-field"
+                        placeholder="Enter password">
+                    <button type="button" id="toggle-password" class="toggle-btn">
+                        <x-heroicon-o-eye id="icon-eye" class="eye-icon" />
+                        <x-heroicon-o-eye-slash id="icon-eye-slash" class="eye-icon hidden" />
+                    </button>
+                </div>
+
                 @error('password')
                     <small>{{ $message }}</small>
                 @enderror
             </div>
 
             <button type="submit">Login</button>
-            <p>Create a Account 
+            <p>Create a Account
                 <span>
-                 <a href="{{route('register')}}">Click Here</a>
-                </span> 
+                    <a href="{{route('register')}}">Click Here</a>
+                </span>
             </p>
         </form>
     </div>
 
 @endsection
+
+@push('scripts')
+    @vite('resources/js/auth.js')
+@endpush

@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="{{ asset('css/project/project-edit-task.css') }}">
     <link rel="stylesheet" href="{{ asset('css/project/project-delete-task.css') }}">
     <link rel="stylesheet" href="{{ asset('css/common/common.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin/dashboard.css') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         * {

@@ -1,0 +1,80 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Jobs\GenerateProjectReport;
+use App\Models\Project;
+use DB;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Bus;
+use Illuminate\Support\Facades\Storage;
+
+class AdminDashboardController extends Controller
+{
+    //
+    public function index()
+    {
+        $projects = Project::select('id', 'name', 'updated_at')->latest()->get();
+
+        $reports = collect(Storage::files('reports'))->map(function ($path) {
+            $filename = basename($path);
+
+            preg_match('/\Aproject-(\d+)_(.+)\.txt\z/', $filename, $matches);
+
+            return [
+                'filename' => $filename,
+                'project_name' => isset($matches[2]) ? str_replace('_', ' ', $matches[2]) : $filename,
+                'generated_at' => Storage::lastModified($path),
+            ];
+        })->sortByDesc('generated_at')->values();
+
+        $batches = DB::table('job_batches')->orderByDesc('created_at')->limit(3)->get();
+
+        return view('admin.dashboard', compact('projects', 'reports', 'batches'));
+    }
+
+    public function generateReports(Request $request)
+    {
+        $validated = $request->validate([
+            'projects' => ['required', 'array', 'min:1'],
+            'projects.*' => ['required', 'integer', 'exists:projects,id'],
+        ]);
+
+        $projects = Project::whereIn('id', $validated['projects'])->get();
+
+        $projects = $projects->filter(function ($project) {
+            $filename = "reports/project-{$project->id}_{$project->name}.txt";
+            return !Storage::exists($filename);
+        });
+
+        if ($projects->isEmpty()) {
+            return redirect()
+                ->back()
+                ->with('success', 'Reports already exist for selected projects.');
+        }
+
+        $projectName = $projects->pluck('name')->implode(', ');
+
+        $batchname = 'Reports: ' . $projectName;
+
+        $batch = Bus::batch($projects->map(fn($project) => new GenerateProjectReport($project)))
+            ->name($projectName)
+            ->allowFailures()
+            ->dispatch();
+        return redirect()->back()->with('success', 'Selected project reports have been queued successfully');
+    }
+
+    public function viewReport($filename)
+    {
+        abort_unless(preg_match('/\Aproject-\d+_[a-zA-Z0-9 _-]+\.txt\z/', $filename), 404);
+
+        $path = 'reports/' . $filename;
+
+        abort_unless(Storage::exists($path), 404);
+
+        $content = Storage::get($path);
+
+        return view('admin.reports.view', compact('content', 'filename'));
+    }
+}

@@ -164,13 +164,14 @@
 
 .actions-btn a,
 .actions-btn button {
-    width: 70px;
+    min-width: 70px;
+    width: auto;
     height: 32px;
     padding: 6px 12px;
     border: none;
     border-radius: 5px;
     color: white;
-    font-size: 13px;
+    font-size: 15px;
     text-decoration: none;
     font-weight: bold;
     font-size: 15px;
@@ -192,6 +193,13 @@
     background-color: #dc2626;
 }
 
+.btn-generate-report{
+    background-color: #4057af;
+}
+
 .delete-form {
     margin: 0;
+}
+
+.generate-form button{
 }

@@ -47,6 +47,9 @@ Route::middleware('auth')->group(function () {
         return view('admin.dashboard');
     })->middleware('can:admin-access');
 
+    Route::post('/project/{project}/generate-report', [ProjectController::class, 'generateReport'])
+        ->middleware('can:admin-access')->name('projects.generate-report');
+
 
     Route::view('/projects-datatable', 'projects.datatables');
 
@@ -56,7 +59,7 @@ Route::middleware('auth')->group(function () {
 
     Route::post("/projects", [ProjectController::class, 'store'])->name('projects.store');
 
-    Route::get("/proj->role;ects/{project}", [ProjectController::class, 'show'])->middleware('can:view,project')->name('projects.show');
+    Route::get("/projects/{project}", [ProjectController::class, 'show'])->middleware('can:view,project')->name('projects.show');
 
     Route::middleware('can:update,project')->group(function () {
         Route::get("/projects/{project}/edit", [ProjectController::class, 'edit'])->name('projects.edit');

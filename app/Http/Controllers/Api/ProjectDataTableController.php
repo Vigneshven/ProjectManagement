@@ -19,7 +19,7 @@ class ProjectDataTableController extends Controller
             'end_date' => 'nullable|date|after_or_equal:start_date',
             'filter' => 'nullable|in:has_tasks,has_no_tasks,has_pending_tasks,has_no_pending_tasks',
         ]);
-        $query = auth()->user()->projects();
+        $query = auth()->user()->role === "admin" ? Project::query() : auth()->user()->projects();
 
         $query->withExists('tasks');
 
@@ -213,6 +213,14 @@ class ProjectDataTableController extends Controller
                 ' . method_field('DELETE') . '
                 <button type="submit" class="btn-delete">Delete</button>
             </form>
+            ' . (auth()->user()->role === 'admin' ? '
+             <form action="' . route('projects.generate-report', $project->id) . '" method="POST" class="generate-form">
+                ' . csrf_field() . '
+                <button type="submit" class="btn-generate-report">
+                    Generate Report
+                </button>
+            </form>
+            ' : '') . '
         </div>
     ';
 

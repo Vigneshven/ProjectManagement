@@ -4,6 +4,7 @@ namespace App\Jobs;
 
 use App\Models\Project;
 use Exception;
+use Illuminate\Bus\Batchable;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -13,7 +14,7 @@ use Illuminate\Support\Facades\Storage;
 
 class GenerateProjectReport implements ShouldQueue
 {
-    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+    use Batchable, InteractsWithQueue, Queueable, SerializesModels;
 
     /**
      * Create a new job instance.
@@ -58,7 +59,7 @@ class GenerateProjectReport implements ShouldQueue
             $report .= "BUDGET : {$task->budget}\n\n";
         }
 
-        Storage::put("reports/project-{$project->id}.txt", $report);
+        Storage::put("reports/project-{$project->id}_{$project->name}.txt", $report);
 
     }
 }

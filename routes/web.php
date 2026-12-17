@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Api\ProjectDataTableController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProjectController;
@@ -43,9 +44,17 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
 
-    Route::get('/admin/dashboard', function () {
-        return view('admin.dashboard');
-    })->middleware('can:admin-access');
+    Route::get('/admin/dashboard', [AdminDashboardController::class, 'index'])
+        ->middleware('can:admin-access')
+        ->name('admin.dashboard');
+
+    Route::post('/admin/dashboard/generate-report', [AdminDashboardController::class, 'generateReports'])
+        ->middleware('can:admin-access')
+        ->name('admin.generate-reports');
+
+    Route::get('/admin/reports/{filename}', [AdminDashboardController::class, 'viewReport'])
+        ->middleware('can:admin-access')
+        ->name('admin.reports.view');
 
     Route::post('/project/{project}/generate-report', [ProjectController::class, 'generateReport'])
         ->middleware('can:admin-access')->name('projects.generate-report');

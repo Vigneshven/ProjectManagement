@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\GenerateProjectReport;
 use App\Models\Project;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -14,7 +15,7 @@ class ProjectController extends Controller
     public function index(Request $request)
     {
         //
-        $query = auth()->user()->projects();
+        $query = auth()->user()->role === "admin" ? Project::query() : auth()->user()->projects();
 
         if ($request->filled('status')) {
             $query->byStatus($request->status);
@@ -202,6 +203,16 @@ class ProjectController extends Controller
         $task->delete();
 
         return redirect()->route('projects.show', $project)->with('success', 'Task deleted successfully');
+    }
+
+    // project report generate queue
+    public function generateReport(Project $project)
+    {
+        GenerateProjectReport::dispatch($project);
+
+        return redirect()
+            ->back()
+            ->with('success', 'Project report generation has been queued successfully');
     }
 
 }

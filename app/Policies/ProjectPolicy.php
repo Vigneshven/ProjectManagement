@@ -22,6 +22,9 @@ class ProjectPolicy
     public function view(User $user, Project $project): bool
     {
         //
+        if ($user->role === 'admin') {
+            return true;
+        }
         return $user->projects()->where('projects.id', $project->id)->exists();
     }
 
@@ -39,6 +42,9 @@ class ProjectPolicy
     public function update(User $user, Project $project): bool
     {
         //
+        if ($user->role === 'admin') {
+            return true;
+        }
         return $user->projects()->where('projects.id', $project->id)->exists();
     }
 
@@ -48,6 +54,9 @@ class ProjectPolicy
     public function delete(User $user, Project $project): bool
     {
         //
+        if ($user->role === 'admin') {
+            return true;
+        }
         return $user->projects()->where('projects.id', $project->id)->exists();
     }
 

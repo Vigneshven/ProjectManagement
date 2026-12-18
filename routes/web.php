@@ -52,9 +52,14 @@ Route::middleware('auth')->group(function () {
         ->middleware('can:admin-access')
         ->name('admin.generate-reports');
 
+    Route::get('/admin/reports/stream', [AdminDashboardController::class, 'streamReports'])
+        ->middleware('can:admin-access')
+        ->name('admin.reports.stream');
+
     Route::get('/admin/reports/{filename}', [AdminDashboardController::class, 'viewReport'])
         ->middleware('can:admin-access')
         ->name('admin.reports.view');
+
 
     Route::post('/project/{project}/generate-report', [ProjectController::class, 'generateReport'])
         ->middleware('can:admin-access')->name('projects.generate-report');

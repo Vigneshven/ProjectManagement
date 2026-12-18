@@ -42,7 +42,7 @@
                 <h2 class="subtitle">Generated Reports</h2>
 
                 @forelse ($reports as $report)
-                    <div class="report-row">
+                    <div class="generate-report-row">
                         <div>
                             <span class="report-name">{{ $report['project_name'] }}</span>
                             <small>
@@ -60,7 +60,7 @@
 
                 @forelse ($batches as $batch)
                     <div class="report-row">
-                        <div>
+                        <div class="report-info">
                             <div class="report-name">
                                 {{ $batch->name }}
                             </div>
@@ -70,6 +70,17 @@
                                 Pending: {{ $batch->pending_jobs }} |
                                 Failed: {{ $batch->failed_jobs }}
                             </small>
+                        </div>
+                        <div>
+                            <span class="batch-status {{ strtolower($batch->status) }}">
+                                {{ $batch->status }}
+                            </span>
+                        </div>
+                        <div class="report-progress">
+                            <div class="progress-container">
+                                <div class="progress-bar" style="width: {{ $batch->progress }}%"></div>
+                            </div>
+                            <small>{{ $batch->progress }}% completed</small>
                         </div>
                     </div>
                 @empty

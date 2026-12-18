@@ -1,5 +1,6 @@
 <?php
 
+use App\Events\TestBroadcastEvent;
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Api\ProjectDataTableController;
 use App\Http\Controllers\AuthController;
@@ -129,4 +130,10 @@ Route::middleware('auth')->group(function () {
 
 Route::fallback(function () {
     return response()->view('errors.404', [], 404);
+});
+
+Route::get('/test-broadcast', function () {
+    TestBroadcastEvent::dispatch();
+
+    return view('test-broadcast');
 });

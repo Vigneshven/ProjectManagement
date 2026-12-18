@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="{{ asset('css/project/project-delete-task.css') }}">
     <link rel="stylesheet" href="{{ asset('css/common/common.css') }}">
     <link rel="stylesheet" href="{{ asset('css/admin/dashboard.css') }}">
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite(['resources/css/app.css', 'resources/js/app.js','resources/js/notification/notification.js'])
     <style>
         * {
             box-sizing: border-box;
@@ -97,34 +97,90 @@
 
 <body>
     <div id="header">
-        <div>
-            <h1>Project Manager</h1>
-            @cannot('admin-access')
+    <div>
+        <h1>Project Manager</h1>
 
+        @cannot('admin-access')
             <p>User Access</p>
-
-            @else
-
+        @else
             <p>Admin Access</p>
-
-            @endcannot
-        </div>
-        <nav id="navbar">
-            @can('admin-access') <a href="/admin/dashboard">DashBoard</a> |
-            @endcan <a href="/">Home</a> | <a href="/about">About</a> | <a href="/projects">Projects</a>
-            @guest
-                <a href="{{route('register')}}"><span class="auth-btn">Register</span></a>
-                <a href="{{route('login')}}"><span class="auth-btn">Login</span></a>
-            @endguest
-            @auth
-                <span>Welcome, {{auth()->user()->name}}</span>
-                <form action="{{ route('logout') }}" method="POST">
-                    @csrf
-                    <button type="submit" class="logout-btn">Logout</button>
-                </form>
-            @endauth
-        </nav>
+        @endcannot
     </div>
+
+<nav id="navbar">
+    @can('admin-access')
+        <a href="/admin/dashboard">Dashboard</a> |
+    @endcan
+
+    <a href="/">Home</a> |
+    <a href="/about">About</a> |
+    <a href="/projects">Projects</a>
+
+    @guest
+        <a href="{{ route('register') }}">
+            <span class="auth-btn">Register</span>
+        </a>
+
+        <a href="{{ route('login') }}">
+            <span class="auth-btn">Login</span>
+        </a>
+    @endguest
+
+    @auth
+        @can('admin-access')
+            <div class="notification-dropdown">
+                <button type="button" class="notification-bell" id="notificationBell">
+                    <x-heroicon-s-bell class="w-6 h-6 text-gray-800" />
+
+                      <!-- <span style="font-size: 24px;">🔔</span> -->
+
+                    @if ($unreadNotificationsCount > 0)
+                        <span class="notification-badge">
+                            {{ $unreadNotificationsCount }}
+                        </span>
+                    @endif
+                </button>
+
+                <div class="notification-panel" id="notificationPanel">
+                    <div class="notification-panel-header">
+                        <h3>Notifications</h3>
+                        <span>{{ $unreadNotificationsCount }} unread</span>
+                    </div>
+
+                    @forelse ($notifications as $notification)
+                        <div class="notification-dropdown-item {{ $notification->read_at ? 'read' : 'unread' }}">
+                            <strong>{{ $notification->data['title'] }}</strong>
+
+                            <p>{{ $notification->data['message'] }}</p>
+
+                            <small>{{ $notification->created_at->diffForHumans() }}</small>
+
+                            @if (!$notification->read_at)
+                                <form action="{{ route('admin.notifications.read', $notification->id) }}" method="POST">
+                                    @csrf
+                                    @method('PATCH')
+
+                                    <button type="submit">Mark as read</button>
+                                </form>
+                            @endif
+                        </div>
+                    @empty
+                        <p class="empty-text">No notifications yet.</p>
+                    @endforelse
+                </div>
+            </div>
+        @endcan
+
+        <span>Welcome, {{ auth()->user()->name }}</span>
+
+        <form action="{{ route('logout') }}" method="POST">
+            @csrf
+            <button type="submit" class="logout-btn">Logout</button>
+        </form>
+    @endauth
+</nav>
+
+</div>
     <main>
         @yield('content')
     </main>

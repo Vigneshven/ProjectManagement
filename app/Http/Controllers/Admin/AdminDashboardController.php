@@ -45,7 +45,21 @@ class AdminDashboardController extends Controller
                 return $batch;
             });
 
-        return view('admin.dashboard', compact('projects', 'reports', 'batches'));
+        $notifications = auth()->user()
+            ->notifications()
+            ->latest()
+            ->take(5)->get();
+
+        $unreadNotificationsCount = auth()->user()
+            ->unreadNotifications()->count();
+
+        return view('admin.dashboard', compact(
+            'projects',
+            'reports',
+            'batches',
+            'notifications',
+            'unreadNotificationsCount'
+        ));
     }
 
     public function generateReports(Request $request)
@@ -135,5 +149,16 @@ class AdminDashboardController extends Controller
             "Content-Type" => "text/event-stream",
             "Cache-Control" => "no-cache",
         ]);
+    }
+
+    public function markNotificationAsRead(string $notification)
+    {
+        $notification = auth()->user()
+            ->notifications()
+            ->findOrFail($notification);
+
+        $notification->markAsRead();
+
+        return redirect()->back();
     }
 }

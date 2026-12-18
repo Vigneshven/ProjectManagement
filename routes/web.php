@@ -43,26 +43,33 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
+    Route::prefix('admin')->group(function () {
+        Route::get('/dashboard', [AdminDashboardController::class, 'index'])
+            ->middleware('can:admin-access')
+            ->name('admin.dashboard');
 
-    Route::get('/admin/dashboard', [AdminDashboardController::class, 'index'])
-        ->middleware('can:admin-access')
-        ->name('admin.dashboard');
+        Route::post('/dashboard/generate-report', [AdminDashboardController::class, 'generateReports'])
+            ->middleware('can:admin-access')
+            ->name('admin.generate-reports');
 
-    Route::post('/admin/dashboard/generate-report', [AdminDashboardController::class, 'generateReports'])
-        ->middleware('can:admin-access')
-        ->name('admin.generate-reports');
+        Route::get('/reports/stream', [AdminDashboardController::class, 'streamReports'])
+            ->middleware('can:admin-access')
+            ->name('admin.reports.stream');
 
-    Route::get('/admin/reports/stream', [AdminDashboardController::class, 'streamReports'])
-        ->middleware('can:admin-access')
-        ->name('admin.reports.stream');
+        Route::get('/reports/{filename}', [AdminDashboardController::class, 'viewReport'])
+            ->middleware('can:admin-access')
+            ->name('admin.reports.view');
 
-    Route::get('/admin/reports/{filename}', [AdminDashboardController::class, 'viewReport'])
-        ->middleware('can:admin-access')
-        ->name('admin.reports.view');
+        Route::post('/project/{project}/generate-report', [ProjectController::class, 'generateReport'])
+            ->middleware('can:admin-access')
+            ->name('projects.generate-report');
+
+        Route::patch('/notifications/{notification}/read', [AdminDashboardController::class, 'markNotificationAsRead'])
+            ->middleware('can:admin-access')
+            ->name('admin.notifications.read');
+    });
 
 
-    Route::post('/project/{project}/generate-report', [ProjectController::class, 'generateReport'])
-        ->middleware('can:admin-access')->name('projects.generate-report');
 
 
     Route::view('/projects-datatable', 'projects.datatables');

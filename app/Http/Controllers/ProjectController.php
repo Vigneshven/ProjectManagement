@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\ProjectCreated;
 use App\Jobs\GenerateProjectReport;
 use App\Models\Project;
 use App\Models\User;
@@ -72,7 +73,11 @@ class ProjectController extends Controller
         if (auth()->user()->role === 'admin') {
             $project->users()->sync($validated['users'] ?? []);
         } else {
-            $project->users()->attach(auth()->id);
+            $project->users()->attach(auth()->id());
+        }
+
+        if (auth()->user()->role !== 'admin') {
+            event(new ProjectCreated($project, auth()->user()));
         }
 
         return redirect()->route('projects.index')->with('success', 'Project Created Successfully');

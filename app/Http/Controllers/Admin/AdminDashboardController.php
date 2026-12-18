@@ -91,4 +91,49 @@ class AdminDashboardController extends Controller
 
         return view('admin.reports.view', compact('content', 'filename'));
     }
+
+
+    public function streamReports()
+    {
+        return response()->stream(function () {
+            for ($i = 0; $i < 15; $i++) {
+                if (connection_aborted()) {
+                    break;
+                }
+                $batches = DB::table('job_batches')->orderByDesc('created_at')->limit(3)->get()
+                    ->map(function ($batch) {
+                        if ($batch->failed_jobs > 0) {
+                            $batch->status = 'Failed';
+                        } elseif ($batch->finished_at !== null) {
+                            $batch->status = 'Completed';
+                        } elseif ($batch->pending_jobs === $batch->total_jobs) {
+                            $batch->status = 'Pending';
+                        } else {
+                            $batch->status = 'Processing';
+                        }
+
+                        $batch->progress = $batch->total_jobs > 0
+                            ? round(
+                                (($batch->total_jobs - $batch->pending_jobs)
+                                    / $batch->total_jobs) * 100
+                            )
+                            : 0;
+                        return $batch;
+                    });
+                echo "event:batch-updates\n";
+                echo "data: " . json_encode($batches) . "\n\n";
+
+                if (ob_get_level() > 0) {
+                    ob_flush();
+                }
+
+                flush();
+                sleep(2);
+            }
+
+        }, 200, [
+            "Content-Type" => "text/event-stream",
+            "Cache-Control" => "no-cache",
+        ]);
+    }
 }

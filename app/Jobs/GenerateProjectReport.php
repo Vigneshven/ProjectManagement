@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Storage;
 
 class GenerateProjectReport implements ShouldQueue
 {
-    use Batchable, InteractsWithQueue, Queueable, SerializesModels;
+    use Batchable, Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
     /**
      * Create a new job instance.

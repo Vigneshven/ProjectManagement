@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Jobs\GenerateProjectReport;
 use App\Models\Project;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -42,7 +43,11 @@ class ProjectController extends Controller
     public function create()
     {
         //
-        return view('projects.create');
+        $users = auth()->user()->role === 'admin' ?
+            User::where('role', '!=', 'admin')->get()
+            : collect();
+
+        return view('projects.create', compact('users'));
     }
 
     /**
@@ -58,10 +63,17 @@ class ProjectController extends Controller
             'status' => 'required|in:pending,in_progress,completed',
             'start_date' => 'nullable|date',
             'end_date' => 'nullable|date|after_or_equal:start_date',
-
+            'users' => 'nullable|array',
+            'users.*' => 'exists:users,id',
         ]);
 
-        Project::create($validated);
+        $project = Project::create(collect($validated)->except('users')->toArray());
+
+        if (auth()->user()->role === 'admin') {
+            $project->users()->sync($validated['users'] ?? []);
+        } else {
+            $project->users()->attach(auth()->id);
+        }
 
         return redirect()->route('projects.index')->with('success', 'Project Created Successfully');
     }
@@ -152,9 +164,13 @@ class ProjectController extends Controller
      */
     public function edit(Project $project)
     {
-        //
+        $users = auth()->user()->role === 'admin'
+            ? User::where('role', '!=', 'admin')->get()
+            : collect();
 
-        return view('projects.edit', compact('project'));
+        $selectedUsers = $project->users->pluck('id')->toArray();
+
+        return view('projects.edit', compact('project', 'users', 'selectedUsers'));
     }
 
     /**
@@ -171,10 +187,17 @@ class ProjectController extends Controller
             'status' => 'required|in:pending,in_progress,completed',
             'start_date' => 'nullable|date',
             'end_date' => 'nullable|date|after_or_equal:start_date',
-
+            'users' => 'nullable|array',
+            'users.*' => 'exists:users,id',
         ]);
 
-        $project->update($validated);
+        // $project->update($validated);
+
+        $project->update(collect($validated)->except('users')->toArray());
+
+        if (auth()->user()->role === 'admin') {
+            $project->users()->sync($validated['users'] ?? []);
+        }
 
         return redirect()->route('projects.index')->with('success', 'Project Updated Successfully');
 

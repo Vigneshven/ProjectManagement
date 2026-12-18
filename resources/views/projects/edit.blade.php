@@ -39,6 +39,24 @@
                     <span class="error-text">{{ $message }}</span>
                 @enderror
             </div>
+            @if (auth()->user()->role === 'admin')
+                <div class="form-group">
+                    <label for="users">Assign Users:</label>
+                    <select name="users[]" id="users" multiple>
+                        @foreach ($users as $user)
+                            <option value="{{ $user->id }}" {{ in_array($user->id, old('users', $selectedUsers)) ? 'selected' : '' }}>
+                                {{ $user->name }}
+                            </option>
+                        @endforeach
+                    </select>
+                    @error('users')
+                        <span class="error-text">{{ $message }}</span>
+                    @enderror
+                    @error('users.*')
+                        <span class="error-text">{{ $message }}</span>
+                    @enderror
+                </div>
+            @endif
             <div class="form-row">
                 <div class="form-group">
                     <label for="start_date">Start Date: </label>

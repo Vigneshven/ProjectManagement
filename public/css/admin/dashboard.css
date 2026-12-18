@@ -125,7 +125,7 @@
     border-top: 1px solid #e2e8f0;
 }
 
-.report-row {
+.generate-report-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -135,6 +135,22 @@
     border-radius: 8px;
     background-color: #f8fafc;
     border: 1px solid #e2e8f0;
+}
+
+.report-row {
+    display: grid;
+    grid-template-columns: minmax(200px, 1fr) auto minmax(140px, 220px) auto;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+}
+
+.report-info{
+    min-width: 0;
 }
 
 .report-name {
@@ -182,4 +198,51 @@
     line-height: 1.6;
     overflow-x: auto;
     white-space: pre-wrap;
+}
+
+/* status */
+
+.batch-status {
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.batch-status.pending {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.batch-status.processing {
+    background-color: #dbeafe;
+    color: #1e40af;
+}
+
+.batch-status.completed {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.batch-status.failed {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+/* batch progress */
+
+.progress-container {
+    width: 100%;
+    height: 8px;
+    margin-top: 10px;
+    background-color: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: #2563eb;
+    border-radius: 10px;
+    transition: width 0.3s ease;
 }

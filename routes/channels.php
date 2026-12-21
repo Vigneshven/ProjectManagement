@@ -21,3 +21,15 @@ Broadcast::channel('admin.{id}', function ($user, $id) {
     return $user->role === 'admin' &&
         (int) $user->id === (int) $id;
 });
+
+
+Broadcast::channel('projects.{projectId}', function ($user, $projectId) {
+    return $user->projects()
+        ->where('projects.id', $projectId)
+        ->exists() ?
+        [
+            'id' => $user->id,
+            'name' => $user->name,
+        ]
+        : false;
+});

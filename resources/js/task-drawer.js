@@ -14,15 +14,85 @@ const taskCommentInput = document.querySelector('#task-comment-input');
 const taskCommentError = document.querySelector('#task-comment-error');
 
 let currentTaskId = null;
+let currentTaskChannel = null;
+let currentTaskPresence = null;
+let typingTimeout = null;
+const currentUserId = Number(taskCommentForm.dataset.userId);
 
 function closeTaskDrawer() {
     drawer.classList.remove('open');
     overlay.classList.remove('open');
+
+    if(currentTaskChannel){
+        window.Echo.leave(currentTaskChannel);
+        currentTaskChannel=null;
+        currentTaskPresence = null;
+    }
+
+    currentTaskId=null;
 }
 
 function openTaskDrawer() {
     drawer.classList.add('open');
     overlay.classList.add('open');
+}
+
+function renderComment(comment) {
+    if (taskCommentsList.querySelector(`[data-comment-id="${comment.id}"]`)) {
+        return;
+    }
+    const commentItem = document.createElement('div');
+    commentItem.classList.add('task-comment-item');
+    commentItem.dataset.commentId = comment.id;
+
+    const creatorText = document.createElement('small');
+    creatorText.textContent = Number(comment.user_id) === currentUserId
+        ? 'You'
+        : comment.user_name || 'Unknown';
+
+    const commentText = document.createElement('p');
+    commentText.textContent = comment.comment;
+
+    const commentDate = document.createElement('small');
+    commentDate.textContent = comment.created_at;
+
+    commentItem.append(creatorText, commentText, commentDate);
+
+    if (taskCommentsList.textContent === 'No comments yet.') {
+        taskCommentsList.replaceChildren();
+    }
+
+    taskCommentsList.appendChild(commentItem);
+
+    const commentCount = taskCommentsList.querySelectorAll('.task-comment-item').length;
+
+    taskCommentsHeading.textContent = `Activity & Comments (${commentCount})`;
+}
+
+function joinTaskChannel(taskId) {
+    if (currentTaskChannel) {
+        window.Echo.leave(currentTaskChannel);
+    }
+
+    currentTaskChannel = `tasks.${taskId}`;
+
+    currentTaskPresence = window.Echo.join(currentTaskChannel);
+    currentTaskPresence
+    .listenForWhisper('typing',(event)=>{
+        const typingIndicator = document.querySelector('#typing-indicator');
+
+        typingIndicator.textContent = `${event.name} is typing...`;
+
+        clearTimeout(typingTimeout);
+
+        typingTimeout = setTimeout(()=>{
+            typingIndicator.textContent='';
+            typingTimeout = null;
+        },2000)
+    })
+    .listen('.task.comment.added',(event)=>{
+        renderComment(event.comment);
+    });
 }
 
 document.addEventListener('click', async (event) => {
@@ -35,6 +105,8 @@ document.addEventListener('click', async (event) => {
     const taskId = button.dataset.taskId;
 
     currentTaskId = taskId;
+
+    joinTaskChannel(taskId);
 
     openTaskDrawer();
 
@@ -76,26 +148,10 @@ document.addEventListener('click', async (event) => {
         taskCommentsHeading.textContent = `Comments (${task.comments.length})`;
 
         if (task.comments.length === 0) {
+
             taskCommentsList.textContent = 'No comments yet.';
         }else{
-            task.comments.forEach((comment) => {
-                const commentItem = document.createElement('div');
-                commentItem.classList.add('task-comment-item');
-
-                const creatorText = document.createElement('small');
-                creatorText.textContent = comment.user_name || 'Unknown';
-                
-                const commentText = document.createElement('p');
-                commentText.textContent = comment.comment;
-
-                const commentDate = document.createElement('small');
-                commentDate.textContent = comment.created_at;
-                
-
-                commentItem.append(creatorText,commentText,commentDate);
-                console.log(commentItem.innerHTML);
-                taskCommentsList.appendChild(commentItem);
-            })
+            task.comments.forEach(renderComment)
         }
     }catch(error){
         taskDetailsContent.textContent=error.message;
@@ -144,29 +200,7 @@ taskCommentForm.addEventListener('submit',async(event)=>{
         taskCommentInput.value='';
 
         const savedComment = result.data;
-        const commentItem = document.createElement('div');
-        commentItem.classList.add('task-comment-item');
-
-        const creatorText = document.createElement('small');
-        creatorText.textContent=savedComment.user_name;
-
-        const commentText = document.createElement('p');
-        commentText.textContent=savedComment.comment;
-
-        const commentDate = document.createElement('small');
-        commentDate.textContent=savedComment.created_at;
-
-        commentItem.append(creatorText,commentText,commentDate);
-
-        if(taskCommentsList.textContent === 'No comments yet.'){
-            taskCommentsList.replaceChildren();
-        }
-
-        taskCommentsList.appendChild(commentItem);
-        
-        const commentCount = taskCommentsList.querySelectorAll('.task-comment-item').length;
-
-        taskCommentsHeading.textContent = `Comments (${commentCount})`;
+        renderComment(savedComment);
         document.dispatchEvent(new CustomEvent('task-comment-added', {
             detail: {
                 taskId: currentTaskId
@@ -176,6 +210,17 @@ taskCommentForm.addEventListener('submit',async(event)=>{
         taskCommentError.textContent=error.message;
     }
 })
+
+// whisper texting for client event
+taskCommentInput.addEventListener('input', () => {
+    if (!currentTaskPresence) {
+        return;
+    }
+
+    currentTaskPresence.whisper('typing', {
+        name: taskCommentForm.dataset.userName
+    });
+});
 
 closeDrawerButton.addEventListener('click',closeTaskDrawer);
 overlay.addEventListener('click',closeTaskDrawer);

@@ -16,3 +16,8 @@ use Illuminate\Support\Facades\Broadcast;
 Broadcast::channel('App.Models.User.{id}', function ($user, $id) {
     return (int) $user->id === (int) $id;
 });
+
+Broadcast::channel('admin.{id}', function ($user, $id) {
+    return $user->role === 'admin' &&
+        (int) $user->id === (int) $id;
+});

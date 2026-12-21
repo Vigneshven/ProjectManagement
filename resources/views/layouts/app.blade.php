@@ -128,32 +128,33 @@
 
     @auth
         @can('admin-access')
-            <div class="notification-dropdown">
+            <div class="notification-dropdown" id="notificationDropdown"
+            data-user-id="{{auth()->id()}}">
                 <button type="button" class="notification-bell" id="notificationBell">
                     <x-heroicon-s-bell class="w-6 h-6 text-gray-800" />
-
-                      <!-- <span style="font-size: 24px;">🔔</span> -->
-
-                    @if ($unreadNotificationsCount > 0)
-                        <span class="notification-badge">
+                        <span class="notification-badge" id="notificationBadge"
+                        style="{{$unreadNotificationsCount>0?'':'display:none'}}">
                             {{ $unreadNotificationsCount }}
                         </span>
-                    @endif
                 </button>
 
                 <div class="notification-panel" id="notificationPanel">
                     <div class="notification-panel-header">
                         <h3>Notifications</h3>
-                        <span>{{ $unreadNotificationsCount }} unread</span>
+                        <span id="notificationUnreadCount">{{ $unreadNotificationsCount }} unread</span>
                     </div>
-
-                    @forelse ($notifications as $notification)
+                    <div id="notificationList"
+                    data-read-url="{{route('admin.notifications.read',['notification'=>'__notification_id__'])}}"
+                    data-csrf-token="{{csrf_token()}}">
+                        @forelse ($notifications as $notification)
                         <div class="notification-dropdown-item {{ $notification->read_at ? 'read' : 'unread' }}">
                             <strong>{{ $notification->data['title'] }}</strong>
 
                             <p>{{ $notification->data['message'] }}</p>
 
-                            <small>{{ $notification->created_at->diffForHumans() }}</small>
+                            <small 
+                            class="notification-time"
+                            data-created-at="{{ $notification->created_at->toISOString() }}">{{ $notification->created_at->diffForHumans() }}</small>
 
                             @if (!$notification->read_at)
                                 <form action="{{ route('admin.notifications.read', $notification->id) }}" method="POST">
@@ -167,6 +168,7 @@
                     @empty
                         <p class="empty-text">No notifications yet.</p>
                     @endforelse
+                    </div>
                 </div>
             </div>
         @endcan

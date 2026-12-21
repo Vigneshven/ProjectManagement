@@ -9,7 +9,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
-class ProjectCreatedNotification extends Notification implements ShouldQueue
+class ProjectCreatedNotification extends Notification
 {
     use Queueable;
 

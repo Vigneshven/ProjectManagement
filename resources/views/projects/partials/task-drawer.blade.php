@@ -14,6 +14,12 @@
         <div class="task-comments-section">
             <h3 id="task-comments-heading">Activity & Comments (0)</h3>
             <div id="task-comments-list"></div>
+            <form id="task-comment-form">
+                <textarea name="comment" id="task-comment-input" placeholder="Write a comment" required>
+                </textarea>
+                <button type="submit" id="submit-task-comment" class="task-comment-btn">Add Comment</button>
+                <p id="task-comment-error"></p>
+            </form>
         </div>
     </div>
 </aside>

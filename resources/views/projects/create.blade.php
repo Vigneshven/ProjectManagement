@@ -73,7 +73,7 @@
             </div>
 
             <div class="form-action">
-                <button type="submit">Create Project</button>
+                <button type="submit" class="project-btn">Create Project</button>
             </div>
         </form>
     </div>

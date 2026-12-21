@@ -122,6 +122,11 @@ Route::middleware('auth')->group(function () {
     Route::delete('/projects/{project}/tasks/{task}', [ProjectController::class, 'destroyTask'])
         ->name('projects.tasks.destroy');
 
+    // add task comments
+
+    Route::post('/projects/{project}/tasks/{task}/comments',[TaskController::class,'storeComment'])
+    ->name('projects.tasks.comment.store');
+
     // auth - logout
 
     Route::post('/logout', [AuthController::class, 'logout'])

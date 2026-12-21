@@ -68,3 +68,11 @@ document.querySelector("#reset-button").addEventListener('click',()=>{
 
     table.ajax.reload();
 })
+
+document.addEventListener('task-comment-added', (event) => {
+    const { taskId } = event.detail;
+
+    console.log('Comment added to task:', taskId);
+
+    table.ajax.reload(null, false);
+});

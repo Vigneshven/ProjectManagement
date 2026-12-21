@@ -87,7 +87,7 @@
     margin-top: 2px;
 }
 
-.update-project-btn {
+.project-btn {
     height: 38px;
     padding: 0 16px;
     border-radius: 6px;
@@ -98,7 +98,7 @@
     transition: background-color 0.2s ease;
 }
 
-.update-project-btn {
+.project-btn {
     background-color: #4057af;
     color: #ffffff;
 }

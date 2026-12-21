@@ -77,7 +77,7 @@
                 </div>
             </div>
             <div class="form-action">
-                <button type="submit" class="update-project-btn">Update Project</button>
+                <button type="submit" class="project-btn">Update Project</button>
             </div>
         </form>
     </div>

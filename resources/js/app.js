@@ -95,3 +95,35 @@ if(notificationDropDown){
         notificationList.prepend(notificationItem);
     })
 }
+
+// presence channel
+
+const projectId = document.getElementById('projectId')?.value;
+const onlineUsersContainer = document.getElementById('onlineUsers');
+
+if(projectId && onlineUsersContainer){
+    let onlineUsers = [];
+
+    function renderOnlineUsers(){
+        onlineUsersContainer.innerHTML='';
+
+        onlineUsers.forEach(user=>{
+            const userElement = document.createElement('div');
+            userElement.textContent=`${user.name} - Online`;
+            onlineUsersContainer.appendChild(userElement);
+        })
+    }
+    window.Echo.join(`projects.${projectId}`)
+    .here((users)=>{
+        onlineUsers=users;
+        renderOnlineUsers();
+    })
+    .joining((user)=>{
+        onlineUsers.push(user);
+        renderOnlineUsers();
+    })
+    .leaving((user)=>{
+        onlineUsers=onlineUsers.filter((onlineUsers=>onlineUsers.id!==user.id));
+        renderOnlineUsers();
+    })
+}

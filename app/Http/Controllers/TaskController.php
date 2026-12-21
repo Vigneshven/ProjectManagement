@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\TaskCommentAdded;
 use App\Models\Project;
 use App\Models\Task;
 use Illuminate\Http\Request;
@@ -23,6 +24,7 @@ class TaskController extends Controller
                 'comments' => $task->comments->map(function ($comment) {
                     return [
                         'id' => $comment->id,
+                        'user_id' => $comment->user_id,
                         'comment' => $comment->comment,
                         'user_name' => $comment->user?->name ?? 'Unknown',
                         'created_at' => $comment->created_at->format('d-m-Y h:i A'),
@@ -48,14 +50,19 @@ class TaskController extends Controller
 
         $comment->load('user');
 
+        $commentDate = [
+            'id' => $comment->id,
+            'user_id' => $comment->user_id,
+            'comment' => $comment->comment,
+            'user_name' => $comment->user?->name ?? 'Unknown',
+            'created_at' => $comment->created_at->format('d-m-Y h:i A'),
+        ];
+
+        broadcast(new TaskCommentAdded($task->id, $commentDate))->toOthers();
+
         return response()->json([
             'message' => 'Comment added successfully',
-            'data' => [
-                'id' => $comment->id,
-                'comment' => $comment->comment,
-                'user_name' => $comment->user?->name ?? 'Unknown',
-                'created_at' => $comment->created_at->format('d-m-Y h:i A'),
-            ]
+            'data' => $commentDate,
         ], 201);
     }
 }

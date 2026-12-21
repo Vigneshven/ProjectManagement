@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Task;
 use Illuminate\Support\Facades\Broadcast;
 
 /*
@@ -32,4 +33,19 @@ Broadcast::channel('projects.{projectId}', function ($user, $projectId) {
             'name' => $user->name,
         ]
         : false;
+});
+
+Broadcast::channel('tasks.{taskId}', function ($user, $taskId) {
+    $task = Task::find($taskId);
+
+    if (!$task) {
+        return false;
+    }
+
+    return $user->projects()
+        ->where('projects.id', $task->project_id)
+        ->exists() ? [
+        'id' => $user->id,
+        'name' => $user->name,
+    ] : false;
 });

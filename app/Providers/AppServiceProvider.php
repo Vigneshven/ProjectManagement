@@ -69,6 +69,37 @@ class AppServiceProvider extends ServiceProvider
         $this->app->when(ExportService::class)
             ->needs('$maxRecords')
             ->give("1000");
+
+        // beforeresolving callbacks
+        $this->app->beforeResolving(ExportService::class, function ($abstract, $parameter, $app) {
+            logger('Before resolving Exportservice');
+        });
+
+        // resolving callbacks
+
+        // $this->app->resolving(ExportService::class, function ($service, $app) {
+        //     logger('Exportservice has been resolved');
+        // });
+
+        // resolving callbacks without class
+
+        $this->app->resolving(function ($object, $app) {
+            if (is_object($object)) {
+                logger('A service was resolved' . get_class($object));
+            }
+        });
+
+        // afterresolving callbacks
+
+        // $this->app->afterResolving(ExportService::class, function ($service, $app) {
+        //     logger('After resolving Exportservice');
+        // });
+
+        $this->app->afterResolving(function ($object, $app) {
+            if (is_object($object)) {
+                logger('After resolving: ' . get_class($object));
+            }
+        });
     }
 
     /**

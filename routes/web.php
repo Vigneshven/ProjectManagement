@@ -70,62 +70,65 @@ Route::middleware('auth')->group(function () {
             ->name('admin.notifications.read');
     });
 
-
-
-
-    Route::view('/projects-datatable', 'projects.datatables');
-
-    Route::get("/projects", [ProjectController::class, 'index'])->name('projects.index');
-
-    Route::get("/projects/create", [ProjectController::class, 'create'])->name('projects.create');
-
-    Route::post("/projects", [ProjectController::class, 'store'])->name('projects.store');
-
-    Route::get("/projects/{project}", [ProjectController::class, 'show'])->middleware('can:view,project')->name('projects.show');
-
-    Route::middleware('can:update,project')->group(function () {
-        Route::get("/projects/{project}/edit", [ProjectController::class, 'edit'])->name('projects.edit');
-
-        Route::put("/projects/{project}", [ProjectController::class, 'update'])->name('projects.update');
-    });
-
-    Route::delete("/projects/{project}", [ProjectController::class, 'destroy'])->middleware('can:delete,project')->name('projects.destroy');
-
     // yajra datatables endpoints
 
     Route::get('/projects-datatable', [ProjectDataTableController::class, 'index']);
 
-    Route::get('/projects/{project}/tasks-datatable', [TaskDataTableController::class, 'index']);
+    Route::prefix('projects')->group(function () {
+        Route::get("/", [ProjectController::class, 'index'])->name('projects.index');
 
-    // comments loading using nested eager loading
+        Route::get("/create", [ProjectController::class, 'create'])->name('projects.create');
 
-    Route::get('/projects/{project}/tasks/{task}', [TaskController::class, 'show']);
+        Route::post("/", [ProjectController::class, 'store'])->name('projects.store');
 
-    // tasks
+        // export csv file for projects
 
-    Route::post('/projects/{project}/tasks', [ProjectController::class, 'storeTask'])
-        ->name('projects.tasks.store');
+        Route::get('/export', [ProjectController::class, 'export'])
+            ->middleware('can:view-projects')
+            ->name('projects.export');
 
-    // bulk task
+        Route::get("/{project}", [ProjectController::class, 'show'])->middleware('can:view,project')->name('projects.show');
 
-    Route::post('/projects/{project}/tasks/bulk', [ProjectController::class, 'storeBulkTasks'])
-        ->name('projects.tasks.bulk.store');
+        Route::delete("/{project}", [ProjectController::class, 'destroy'])->middleware('can:delete,project')->name('projects.destroy');
 
-    // edit task
+        Route::middleware('can:update,project')->group(function () {
+            Route::get("/{project}/edit", [ProjectController::class, 'edit'])->name('projects.edit');
 
-    Route::get('/projects/{project}/tasks/{task}/edit', [ProjectController::class, 'editTask'])
-        ->name('projects.tasks.edit');
+            Route::put("/{project}", [ProjectController::class, 'update'])->name('projects.update');
+        });
 
-    Route::put('/projects/{project}/tasks/{task}', [ProjectController::class, 'updateTask'])
-        ->name('projects.tasks.update');
+        Route::get('/{project}/tasks-datatable', [TaskDataTableController::class, 'index']);
 
-    Route::delete('/projects/{project}/tasks/{task}', [ProjectController::class, 'destroyTask'])
-        ->name('projects.tasks.destroy');
+        // comments loading using nested eager loading
 
-    // add task comments
+        Route::get('/{project}/tasks/{task}', [TaskController::class, 'show']);
 
-    Route::post('/projects/{project}/tasks/{task}/comments',[TaskController::class,'storeComment'])
-    ->name('projects.tasks.comment.store');
+        // tasks
+
+        Route::post('/{project}/tasks', [ProjectController::class, 'storeTask'])
+            ->name('projects.tasks.store');
+
+        // bulk task
+
+        Route::post('/{project}/tasks/bulk', [ProjectController::class, 'storeBulkTasks'])
+            ->name('projects.tasks.bulk.store');
+
+        // edit task
+
+        Route::get('/{project}/tasks/{task}/edit', [ProjectController::class, 'editTask'])
+            ->name('projects.tasks.edit');
+
+        Route::put('/{project}/tasks/{task}', [ProjectController::class, 'updateTask'])
+            ->name('projects.tasks.update');
+
+        Route::delete('/{project}/tasks/{task}', [ProjectController::class, 'destroyTask'])
+            ->name('projects.tasks.destroy');
+
+        // add task comments
+
+        Route::post('/{project}/tasks/{task}/comments', [TaskController::class, 'storeComment'])
+            ->name('projects.tasks.comment.store');
+    });
 
     // auth - logout
 

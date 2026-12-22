@@ -76,6 +76,18 @@ Route::middleware('auth')->group(function () {
             ->middleware('can:admin-access')
             ->name('admin.projects.export');
 
+        // admin export-center
+
+        Route::get('/export-center', [AdminProjectController::class, 'exportCenter'])
+            ->middleware('can:admin-access')
+            ->name('admin.export-center');
+
+        // download
+
+        Route::get('/export-center/{format}', [AdminProjectController::class, 'downloadExport'])
+            ->middleware('can:admin-access')
+            ->name('admin.projects.export.format');
+
     });
 
     // yajra datatables endpoints

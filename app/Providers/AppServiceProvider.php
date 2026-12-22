@@ -7,8 +7,10 @@ use App\Http\Controllers\AdminProjectController;
 use App\Http\Controllers\ProjectController;
 use App\Models\Project;
 use App\Observers\ProjectObserver;
+use App\Services\AdminCsvProjectExporter;
 use App\Services\CsvProjectExporter;
 use App\Services\ExcelProjectExporter;
+use App\Services\ExportConfiguration;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\ServiceProvider;
 use View;
@@ -35,6 +37,24 @@ class AppServiceProvider extends ServiceProvider
         $this->app->when(AdminProjectController::class)
             ->needs(ProjectExporter::class)
             ->give(ExcelProjectExporter::class);
+
+        // instance() ->manually created object resolved by laravel 
+
+        $exportConfig = new ExportConfiguration(
+            formats: ['csv', 'excel'],
+            defaultFormat: 'csv',
+            filenamePrefix: 'all-projects',
+        );
+        $this->app->instance(
+            ExportConfiguration::class,
+            $exportConfig
+        );
+
+        // tag -> for group exporter to solve all at once
+        $this->app->tag([
+            AdminCsvProjectExporter::class,
+            ExcelProjectExporter::class,
+        ], 'admin-exporters');
     }
 
     /**

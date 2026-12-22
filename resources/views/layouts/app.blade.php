@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="{{ asset('css/project/project-delete-task.css') }}">
     <link rel="stylesheet" href="{{ asset('css/common/common.css') }}">
     <link rel="stylesheet" href="{{ asset('css/admin/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin/export-center.css') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js','resources/js/notification/notification.js'])
     <style>
         * {
@@ -115,7 +116,11 @@
     <a href="/">Home</a> |
     <a href="/about">About</a> |
     <a href="/projects">Projects</a>
-
+    @can('admin-access')
+    | <a href="{{ route('admin.export-center') }}">
+            Export Center
+    </a>
+    @endcan
     @guest
         <a href="{{ route('register') }}">
             <span class="auth-btn">Register</span>

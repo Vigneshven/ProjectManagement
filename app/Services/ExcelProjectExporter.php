@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Contracts\AdminExportFormat;
 use App\Contracts\ProjectExporter;
 use App\Models\Project;
 use App\Models\User;
@@ -9,7 +10,7 @@ use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Facades\Excel;
 
-class ExcelProjectExporter implements ProjectExporter
+class ExcelProjectExporter implements ProjectExporter, AdminExportFormat
 {
 
     public function export(User $user)
@@ -51,6 +52,16 @@ class ExcelProjectExporter implements ProjectExporter
         };
 
         return Excel::download($export, 'projects.xlsx');
+    }
+
+    public function format()
+    {
+        return 'excel';
+    }
+
+    public function name()
+    {
+        return 'Excel Export';
     }
 
 }

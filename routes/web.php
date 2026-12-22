@@ -2,6 +2,7 @@
 
 use App\Events\TestBroadcastEvent;
 use App\Http\Controllers\Admin\AdminDashboardController;
+use App\Http\Controllers\AdminProjectController;
 use App\Http\Controllers\Api\ProjectDataTableController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProjectController;
@@ -68,6 +69,13 @@ Route::middleware('auth')->group(function () {
         Route::patch('/notifications/{notification}/read', [AdminDashboardController::class, 'markNotificationAsRead'])
             ->middleware('can:admin-access')
             ->name('admin.notifications.read');
+
+        //project excel exports 
+
+        Route::get('/projects/export', [AdminProjectController::class, 'export'])
+            ->middleware('can:admin-access')
+            ->name('admin.projects.export');
+
     });
 
     // yajra datatables endpoints

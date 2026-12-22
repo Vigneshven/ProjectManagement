@@ -3,9 +3,12 @@
 namespace App\Providers;
 
 use App\Contracts\ProjectExporter;
+use App\Http\Controllers\AdminProjectController;
+use App\Http\Controllers\ProjectController;
 use App\Models\Project;
 use App\Observers\ProjectObserver;
 use App\Services\CsvProjectExporter;
+use App\Services\ExcelProjectExporter;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\ServiceProvider;
 use View;
@@ -22,6 +25,16 @@ class AppServiceProvider extends ServiceProvider
             ProjectExporter::class,
             CsvProjectExporter::class
         );
+
+        // contextual binding
+
+        $this->app->when(ProjectController::class)
+            ->needs(ProjectExporter::class)
+            ->give(CsvProjectExporter::class);
+
+        $this->app->when(AdminProjectController::class)
+            ->needs(ProjectExporter::class)
+            ->give(ExcelProjectExporter::class);
     }
 
     /**

@@ -110,9 +110,14 @@
                 </table>
             </div>
             @can('view-projects')
-            <a href="{{ route('projects.export') }}" class="export-button">
-                Export All Projects CSV
-            </a>
+                <a href="{{ route('projects.export') }}" class="export-button">
+                    Export All Projects CSV
+                </a>
+            @endcan
+            @can('admin-access')
+                <a href="{{ route('admin.projects.export') }}" class="export-button">
+                    Export All Projects Excel
+                </a>
             @endcan
         </div>
     </div>

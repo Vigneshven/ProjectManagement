@@ -69,6 +69,19 @@ class AppServiceProvider extends ServiceProvider
         $this->app->when(ExportService::class)
             ->needs('$maxRecords')
             ->give("1000");
+
+        // extends -allows you to modify or 
+        // replace the object returned by an 
+        // existing container binding.
+
+        $this->app->bind(ExportService::class);
+
+        $this->app->extend(ExportService::class, function ($service, $app) {
+
+            logger('ExportService extension executed');
+
+            return $service;
+        });
     }
 
     /**

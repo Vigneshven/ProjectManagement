@@ -8,6 +8,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\TaskController;
 use App\Http\Controllers\TaskDataTableController;
+use App\Services\ExportService;
 use App\Services\ExportTracker;
 use Illuminate\Support\Facades\Route;
 
@@ -176,4 +177,10 @@ Route::get('/test-scoped', function () {
         'second_id' => spl_object_id($second),
         'same_instance' => $first === $second,
     ];
+});
+
+Route::get('/test-extend', function () {
+    $service = app(ExportService::class);
+
+    return $service->getConfiguration();
 });

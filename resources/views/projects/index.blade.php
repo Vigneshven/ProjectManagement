@@ -109,6 +109,11 @@
                     </tbody>
                 </table>
             </div>
+            @can('view-projects')
+            <a href="{{ route('projects.export') }}" class="export-button">
+                Export All Projects CSV
+            </a>
+            @endcan
         </div>
     </div>
 @endsection

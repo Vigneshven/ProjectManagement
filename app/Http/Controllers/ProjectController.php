@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Contracts\ProjectExporter;
 use App\Events\ProjectCreated;
 use App\Jobs\GenerateProjectReport;
 use App\Models\Project;
@@ -11,6 +12,15 @@ use Illuminate\Support\Facades\DB;
 
 class ProjectController extends Controller
 {
+
+    public function __construct(
+        private ProjectExporter $projectExporter,
+    ) {
+    }
+    public function export()
+    {
+        return $this->projectExporter->export(auth()->user());
+    }
     /**
      * Display a listing of the resource.
      */

@@ -2,8 +2,10 @@
 
 namespace App\Providers;
 
+use App\Contracts\ProjectExporter;
 use App\Models\Project;
 use App\Observers\ProjectObserver;
+use App\Services\CsvProjectExporter;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\ServiceProvider;
 use View;
@@ -16,6 +18,10 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         //
+        $this->app->bind(
+            ProjectExporter::class,
+            CsvProjectExporter::class
+        );
     }
 
     /**

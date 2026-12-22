@@ -186,3 +186,16 @@ Route::get('/test-resolving', function () {
 
     return $service->getConfiguration();
 });
+
+// alias test
+
+Route::get('test-alias', function () {
+    $first = app(ExportService::class);
+    $second = app('exporter');
+
+    return [
+        'first_id' => spl_object_id($first),
+        'second_id' => spl_object_id($second),
+        'same_instance' => $first === $second,
+    ];
+});

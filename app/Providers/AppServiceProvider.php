@@ -71,9 +71,9 @@ class AppServiceProvider extends ServiceProvider
             ->give("1000");
 
         // beforeresolving callbacks
-        $this->app->beforeResolving(ExportService::class, function ($abstract, $parameter, $app) {
-            logger('Before resolving Exportservice');
-        });
+        // $this->app->beforeResolving(ExportService::class, function ($abstract, $parameter, $app) {
+        //     logger('Before resolving Exportservice');
+        // });
 
         // resolving callbacks
 
@@ -83,11 +83,11 @@ class AppServiceProvider extends ServiceProvider
 
         // resolving callbacks without class
 
-        $this->app->resolving(function ($object, $app) {
-            if (is_object($object)) {
-                logger('A service was resolved' . get_class($object));
-            }
-        });
+        // $this->app->resolving(function ($object, $app) {
+        //     if (is_object($object)) {
+        //         logger('A service was resolved' . get_class($object));
+        //     }
+        // });
 
         // afterresolving callbacks
 
@@ -95,11 +95,17 @@ class AppServiceProvider extends ServiceProvider
         //     logger('After resolving Exportservice');
         // });
 
-        $this->app->afterResolving(function ($object, $app) {
-            if (is_object($object)) {
-                logger('After resolving: ' . get_class($object));
-            }
-        });
+        // $this->app->afterResolving(function ($object, $app) {
+        //     if (is_object($object)) {
+        //         logger('After resolving: ' . get_class($object));
+        //     }
+        // });
+
+        // alias
+
+        $this->app->singleton(ExportService::class);
+
+        $this->app->alias(ExportService::class, 'exporter');
     }
 
     /**

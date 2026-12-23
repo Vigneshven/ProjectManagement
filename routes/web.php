@@ -8,6 +8,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\TaskController;
 use App\Http\Controllers\TaskDataTableController;
+use App\Services\ExportTracker;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -164,4 +165,15 @@ Route::get('/test-broadcast', function () {
     TestBroadcastEvent::dispatch();
 
     return view('test-broadcast');
+});
+
+Route::get('/test-scoped', function () {
+    $first = app(ExportTracker::class);
+    $second = app(ExportTracker::class);
+
+    return [
+        'first_id' => spl_object_id($first),
+        'second_id' => spl_object_id($second),
+        'same_instance' => $first === $second,
+    ];
 });

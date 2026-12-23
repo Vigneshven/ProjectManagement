@@ -12,14 +12,9 @@ use Illuminate\Support\Facades\DB;
 
 class ProjectController extends Controller
 {
-
-    public function __construct(
-        private ProjectExporter $projectExporter,
-    ) {
-    }
-    public function export()
+    public function export(ProjectExporter $projectExporter)
     {
-        return $this->projectExporter->export(auth()->user());
+        return $projectExporter->export(auth()->user());
     }
     /**
      * Display a listing of the resource.

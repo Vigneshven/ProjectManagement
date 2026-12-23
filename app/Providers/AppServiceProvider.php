@@ -11,6 +11,8 @@ use App\Services\AdminCsvProjectExporter;
 use App\Services\CsvProjectExporter;
 use App\Services\ExcelProjectExporter;
 use App\Services\ExportConfiguration;
+use App\Services\ExportService;
+use App\Services\ExportTracker;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\ServiceProvider;
 use View;
@@ -22,12 +24,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
-        $this->app->bind(
-            ProjectExporter::class,
-            CsvProjectExporter::class
-        );
-
         // contextual binding
 
         $this->app->when(ProjectController::class)
@@ -50,11 +46,18 @@ class AppServiceProvider extends ServiceProvider
             $exportConfig
         );
 
-        // tag -> for group exporter to solve all at once
-        $this->app->tag([
-            AdminCsvProjectExporter::class,
-            ExcelProjectExporter::class,
-        ], 'admin-exporters');
+
+        // scope
+        $this->app->scoped(ExportTracker::class);
+
+        // primitive binding
+        $this->app->when(ExportService::class)
+            ->needs('$format')
+            ->give('csv');
+
+        $this->app->when(ExportService::class)
+            ->needs('$maxRecords')
+            ->give("1000");
     }
 
     /**

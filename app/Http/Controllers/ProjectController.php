@@ -4,6 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Contracts\ProjectExporter;
 use App\Events\ProjectCreated;
+use App\Http\Requests\CreateProjectBulkTaskRequest;
+use App\Http\Requests\CreateProjectRequest;
+use App\Http\Requests\CreateProjectTaskRequest;
+use App\Http\Requests\UpdateProjectRequest;
+use App\Http\Requests\UpdateProjectTaskRequest;
 use App\Jobs\GenerateProjectReport;
 use App\Models\Project;
 use App\Models\User;
@@ -59,19 +64,11 @@ class ProjectController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(CreateProjectRequest $request)
     {
         //
 
-        $validated = $request->validate([
-            'name' => 'required|string|max:100',
-            'description' => 'nullable|string',
-            'status' => 'required|in:pending,in_progress,completed',
-            'start_date' => 'nullable|date',
-            'end_date' => 'nullable|date|after_or_equal:start_date',
-            'users' => 'nullable|array',
-            'users.*' => 'exists:users,id',
-        ]);
+        $validated = $request->validated();
 
         $project = Project::create(collect($validated)->except('users')->toArray());
 
@@ -112,14 +109,9 @@ class ProjectController extends Controller
         return view('projects.show', compact('project'));
     }
 
-    public function storeTask(Request $request, Project $project)
+    public function storeTask(CreateProjectTaskRequest $request, Project $project)
     {
-        $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'description' => 'nullable|string',
-            'status' => 'required|in:pending,in_progress,completed',
-            'budget' => 'nullable|numeric|min:0',
-        ]);
+        $validated = $request->validated();
 
         $project->tasks()->create($validated);
 
@@ -127,15 +119,9 @@ class ProjectController extends Controller
             ->with('success', 'Task created successfully!');
     }
 
-    public function storeBulkTasks(Request $request, Project $project)
+    public function storeBulkTasks(CreateProjectBulkTaskRequest $request, Project $project)
     {
-        $validated = $request->validate([
-            'tasks' => 'required|array|min:1',
-            'tasks.*.title' => 'required|string|max:100',
-            'tasks.*.description' => 'nullable|string',
-            'tasks.*.status' => 'required|in:pending,in_progress,completed',
-            'tasks.*.budget' => 'nullable|numeric|min:0',
-        ]);
+        $validated = $request->validated();
 
         DB::transaction(function () use ($project, $validated) {
             $project->tasks()->createMany($validated['tasks']);
@@ -154,16 +140,11 @@ class ProjectController extends Controller
         return response()->json($task);
     }
 
-    public function updateTask(Request $request, Project $project, $task)
+    public function updateTask(UpdateProjectTaskRequest $request, Project $project, $task)
     {
         $task = $project->tasks()->findOrFail($task);
 
-        $validated = $request->validate([
-            'title' => 'required|string|max:100',
-            'description' => 'nullable|string',
-            'status' => 'required|in:pending,in_progress,completed',
-            'budget' => 'nullable|numeric|min:0',
-        ]);
+        $validated = $request->validated();
 
         $task->update($validated);
 
@@ -186,20 +167,10 @@ class ProjectController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Project $project)
+    public function update(UpdateProjectRequest $request, Project $project)
     {
         //
-
-
-        $validated = $request->validate([
-            'name' => 'required|string|max:100',
-            'description' => 'nullable|string',
-            'status' => 'required|in:pending,in_progress,completed',
-            'start_date' => 'nullable|date',
-            'end_date' => 'nullable|date|after_or_equal:start_date',
-            'users' => 'nullable|array',
-            'users.*' => 'exists:users,id',
-        ]);
+        $validated = $request->validated();
 
         // $project->update($validated);
 

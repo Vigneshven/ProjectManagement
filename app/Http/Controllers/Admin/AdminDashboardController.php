@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\GenerateReportsRequest;
 use App\Jobs\GenerateProjectReport;
 use App\Models\Project;
 use DB;
@@ -62,12 +63,9 @@ class AdminDashboardController extends Controller
         ));
     }
 
-    public function generateReports(Request $request)
+    public function generateReports(GenerateReportsRequest $request)
     {
-        $validated = $request->validate([
-            'projects' => ['required', 'array', 'min:1'],
-            'projects.*' => ['required', 'integer', 'exists:projects,id'],
-        ]);
+        $validated = $request->validated();
 
         $projects = Project::whereIn('id', $validated['projects'])->get();
 

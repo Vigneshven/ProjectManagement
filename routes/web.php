@@ -45,48 +45,39 @@ Route::middleware('guest')->group(function () {
         ->name('login.store');
 });
 
-Route::middleware(['auth', 'check.role'])->group(function () {
-    Route::prefix('admin')->group(function () {
+Route::middleware('auth')->group(function () {
+    Route::middleware(['can:admin-access', 'check.role:admin'])->prefix('admin')->group(function () {
         Route::get('/dashboard', [AdminDashboardController::class, 'index'])
-            ->middleware('can:admin-access')
             ->name('admin.dashboard');
 
         Route::post('/dashboard/generate-report', [AdminDashboardController::class, 'generateReports'])
-            ->middleware('can:admin-access')
             ->name('admin.generate-reports');
 
         Route::get('/reports/stream', [AdminDashboardController::class, 'streamReports'])
-            ->middleware('can:admin-access')
             ->name('admin.reports.stream');
 
         Route::get('/reports/{filename}', [AdminDashboardController::class, 'viewReport'])
-            ->middleware('can:admin-access')
             ->name('admin.reports.view');
 
         Route::post('/project/{project}/generate-report', [ProjectController::class, 'generateReport'])
-            ->middleware('can:admin-access')
             ->name('projects.generate-report');
 
         Route::patch('/notifications/{notification}/read', [AdminDashboardController::class, 'markNotificationAsRead'])
-            ->middleware('can:admin-access')
             ->name('admin.notifications.read');
 
         //project excel exports 
 
         Route::get('/projects/export', [AdminProjectController::class, 'export'])
-            ->middleware('can:admin-access')
             ->name('admin.projects.export');
 
         // admin export-center
 
         Route::get('/export-center', [AdminProjectController::class, 'exportCenter'])
-            ->middleware('can:admin-access')
             ->name('admin.export-center');
 
         // download
 
         Route::get('/export-center/{format}', [AdminProjectController::class, 'downloadExport'])
-            ->middleware('can:admin-access')
             ->name('admin.projects.export.format');
 
     });
@@ -95,7 +86,7 @@ Route::middleware(['auth', 'check.role'])->group(function () {
 
     Route::get('/projects-datatable', [ProjectDataTableController::class, 'index']);
 
-    Route::prefix('projects')->group(function () {
+    Route::middleware('check.role:admin,user')->prefix('projects')->group(function () {
         Route::get("/", [ProjectController::class, 'index'])->name('projects.index');
 
         Route::get("/create", [ProjectController::class, 'create'])->name('projects.create');

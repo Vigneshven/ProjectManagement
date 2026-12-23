@@ -13,9 +13,10 @@ class CheckUserRole
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
-    public function handle(Request $request, Closure $next): Response
+    public function handle(Request $request, Closure $next, string ...$roles): Response
     {
-        if ($request->user()->role !== 'admin') {
+        $userRole = $request->user()->role;
+        if (!in_array($userRole, $roles)) {
             return redirect()->route('project.home');
         }
         return $next($request);

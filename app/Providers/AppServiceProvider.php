@@ -24,12 +24,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
-        $this->app->bind(
-            ProjectExporter::class,
-            CsvProjectExporter::class
-        );
-
         // contextual binding
 
         $this->app->when(ProjectController::class)
@@ -52,11 +46,6 @@ class AppServiceProvider extends ServiceProvider
             $exportConfig
         );
 
-        // tag -> for group exporter to solve all at once
-        $this->app->tag([
-            AdminCsvProjectExporter::class,
-            ExcelProjectExporter::class,
-        ], 'admin-exporters');
 
         // scope
         $this->app->scoped(ExportTracker::class);

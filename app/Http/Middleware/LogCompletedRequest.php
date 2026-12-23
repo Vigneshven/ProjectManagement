@@ -29,9 +29,9 @@ class LogCompletedRequest
     {
         $elapsedTime = microtime(true) - $this->startTime;
 
-        Log::info('Requested Completed', [
-            'execution_time' => $elapsedTime/1000,
-        ]);
+        // Log::info('Requested Completed', [
+        //     'execution_time' => $elapsedTime/1000,
+        // ]);
 
     }
 }

@@ -46,7 +46,7 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
-    Route::middleware(['can:admin-access', 'check.role:admin'])->prefix('admin')->group(function () {
+    Route::middleware(['can:admin-access', 'check.role:admin','log.completed'])->prefix('admin')->group(function () {
         Route::get('/dashboard', [AdminDashboardController::class, 'index'])
             ->name('admin.dashboard');
 

@@ -7,7 +7,7 @@
     <div class="form-card">
         <h1 class="form-title">Create New Project</h1>
 
-        <form action="{{ route('projects.store') }}" method="post" class="project-form">
+        <form action="{{ route('projects.store') }}" method="post" class="project-form" enctype="multipart/form-data">
 
             @csrf
 
@@ -69,6 +69,12 @@
                     @error('end_date')
                         <span class="error-text">{{ $message }}</span>
                     @enderror
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="document">Project Document</label>
+                    <input type="file" name="document" id="document">
                 </div>
             </div>
 

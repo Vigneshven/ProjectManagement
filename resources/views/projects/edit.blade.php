@@ -7,7 +7,7 @@
     <div class="form-card">
         <h1 class="form-title">Edit Project Details</h1>
 
-        <form action="{{ route('projects.update', $project->id) }}" method="post" class="project-form">
+        <form action="{{ route('projects.update', $project->id) }}" method="post" class="project-form"enctype="multipart/form-data">
             @csrf
             @method('PUT')
             <div class="form-group">
@@ -76,6 +76,20 @@
                     @enderror
                 </div>
             </div>
+            <div class="form-group">
+                   <label for="document">Replace Project Document:</label>
+
+                   @if ($project->document)
+                       <p>
+                           Current document:
+                           <a href="{{ asset('storage/' . $project->document) }}" target="_blank">
+                               View current document
+                           </a>
+                       </p>
+                   @endif
+
+                 <input type="file" name="document" id="document">
+             </div>
             <div class="form-action">
                 <button type="submit" class="project-btn">Update Project</button>
             </div>

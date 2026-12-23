@@ -29,6 +29,7 @@ class UpdateProjectRequest extends FormRequest
             'end_date' => 'nullable|date|after_or_equal:start_date',
             'users' => 'nullable|array',
             'users.*' => 'exists:users,id',
+            'document' => 'nullable|file|mimes:pdf,doc,docx,txt|max:5120',
         ];
     }
 }

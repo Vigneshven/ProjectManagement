@@ -30,6 +30,17 @@
                     </div>
                 </div>
 
+                <div>
+                    @if ($project->document)
+                        <div class="detail-item">
+                            <span class="detail-label">Project Document:</span>
+                            <a href="{{ asset('storage/' . $project->document) }}" target="_blank">
+                                View / Download Document
+                            </a>
+                        </div>
+                    @endif
+                </div>
+
                 <div class="details-footer">
                     <a href="{{ route('projects.index') }}" class="btn-back">Back To Projects</a>
                 </div>
@@ -37,11 +48,9 @@
             <input type="hidden" id="projectId" value="{{ $project->id }}">
         </div>
     </div>
-
     <div class="online-users">
         <h3>Currently Viewing This Project</h3>
 
         <div id="onlineUsers"></div>
     </div>
-
 </div>

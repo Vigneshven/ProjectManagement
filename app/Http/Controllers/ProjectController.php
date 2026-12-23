@@ -14,6 +14,7 @@ use App\Models\Project;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class ProjectController extends Controller
 {
@@ -69,6 +70,14 @@ class ProjectController extends Controller
         //
 
         $validated = $request->validated();
+
+        $documentPath = null;
+
+        if ($request->hasFile('document')) {
+            $documentPath = $request->file('document')->store('project-documents', 'public');
+        }
+
+        $validated['document'] = $documentPath;
 
         $project = Project::create(collect($validated)->except('users')->toArray());
 
@@ -173,6 +182,26 @@ class ProjectController extends Controller
         $validated = $request->validated();
 
         // $project->update($validated);
+
+        $oldDocument = $project->document;
+        $newDocument = null;
+
+        if ($request->hasFile('document')) {
+            $newDocument = $request->file('document')
+                ->store('project-documents', 'public');
+
+            $validated['document'] = $newDocument;
+        } else {
+            unset($validated['document']);
+        }
+
+        $project->update(
+            collect($validated)->except('users')->toArray()
+        );
+
+        if ($newDocument && $oldDocument) {
+            Storage::disk('public')->delete($oldDocument);
+        }
 
         $project->update(collect($validated)->except('users')->toArray());
 

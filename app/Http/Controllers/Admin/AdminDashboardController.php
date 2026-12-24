@@ -9,6 +9,7 @@ use App\Models\Project;
 use DB;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Bus;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 
 class AdminDashboardController extends Controller
@@ -16,7 +17,9 @@ class AdminDashboardController extends Controller
     //
     public function index()
     {
-        $projects = Project::select('id', 'name', 'updated_at')->latest()->get();
+        $projects = Cache::remember('admin_dashboard_projects', 300, function () {
+            return Project::select('id', 'name', 'updated_at')->latest()->get();
+        });
 
         $reports = collect(Storage::files('reports'))->map(function ($path) {
             $filename = basename($path);

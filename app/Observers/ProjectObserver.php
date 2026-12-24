@@ -3,6 +3,7 @@
 namespace App\Observers;
 
 use App\Models\Project;
+use Illuminate\Support\Facades\Cache;
 
 class ProjectObserver
 {
@@ -41,6 +42,9 @@ class ProjectObserver
     public function saved(Project $project): void
     {
         logger('Project has been saved: ' . $project->name);
+
+        Cache::forget('admin_dashboard_projects');
+
     }
 
     /**
@@ -60,6 +64,8 @@ class ProjectObserver
     {
         //
         logger('Project was updated: ' . $project->name);
+
+        Cache::forget('admin_dashboard_projects');
     }
 
     /**
@@ -78,6 +84,8 @@ class ProjectObserver
     {
         //
         logger('Project was deleted: ' . $project->name);
+
+        Cache::forget('admin_dashboard_projects');
     }
 
     /**

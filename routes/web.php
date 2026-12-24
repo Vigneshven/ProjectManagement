@@ -9,6 +9,7 @@ use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\TaskController;
 use App\Http\Controllers\TaskDataTableController;
 use App\Services\ExportTracker;
+use GuzzleHttp\Middleware;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -25,6 +26,11 @@ use Illuminate\Support\Facades\Route;
 Route::view('/', 'home')->name('project.home');
 
 Route::view('/about', 'about')->name('project.about');
+
+Route::post('/spalogin', [AuthController::class, 'spaLogin']);
+
+Route::post('/spalogout', [AuthController::class, 'spaLogout'])
+    ->middleware('auth:sanctum');
 
 
 Route::middleware('guest')->group(function () {
@@ -141,6 +147,12 @@ Route::middleware('auth')->group(function () {
         Route::post('/{project}/tasks/{task}/comments', [TaskController::class, 'storeComment'])
             ->name('projects.tasks.comment.store');
     });
+
+    // dashboard
+
+    Route::get('/user/dashboard', function () {
+        return view('user.dashboard');
+    })->Middleware('can:user-access')->name('user.dashboard');
 
     // auth - logout
 

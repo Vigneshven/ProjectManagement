@@ -9,7 +9,8 @@ export default defineConfig({
                 'resources/js/task-model.js','resources/js/bulk-task.js',
                 'resources/js/edit-task.js','resources/js/delete-task.js',
                 'resources/js/auth.js','resources/js/stream/report-queue.js',
-                'resources/js/notification/notification.js'
+                'resources/js/notification/notification.js',
+                'resources/js/user/userDashboard.js'
             ],
             refresh: true,
         }),

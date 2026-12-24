@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\ProjectController;
 use App\Http\Controllers\Api\ProjectDataTableController;
+use App\Http\Controllers\Api\UserDashboardController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -16,14 +18,27 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
+Route::post('/login', [AuthController::class, 'login']);
+
+Route::middleware(['auth:sanctum', 'can:user-access'])->group(function () {
+
+    Route::get('/user', function (Request $request) {
+        return $request->user();
+    });
+
+    // dashboard
+
+    Route::get('/user/dashboard', [UserDashboardController::class, 'index']);
+
+    Route::get('/projects', [ProjectController::class, 'index'])->middleware('abilities:projects:read');
+
+    Route::post('/projects', [ProjectController::class, 'store'])->middleware('abilities:projects:create');
+
+    Route::put('/projects/{project}', [ProjectController::class, 'update'])->middleware('abilities:projects:update');
+
+    Route::delete('/projects/{project}', [ProjectController::class, 'destroy'])->middleware('abilities:projects:delete');
+
+    // auth
+
+    Route::post('/logout', [AuthController::class, 'logout']);
 });
-
-Route::get('/projects', [ProjectController::class, 'index']);
-
-Route::post('/projects', [ProjectController::class, 'store']);
-
-Route::put('/projects/{project}', [ProjectController::class, 'update']);
-
-Route::delete('/projects/{project}', [ProjectController::class, 'destroy']);

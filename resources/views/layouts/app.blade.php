@@ -112,7 +112,9 @@
     @can('admin-access')
         <a href="/admin/dashboard">Dashboard</a> |
     @endcan
-
+    @can('user-access')
+    <a href="/user/dashboard">Dashboard</a> | 
+    @endcan
     <a href="/">Home</a> |
     <a href="/about">About</a> |
     <a href="/projects">Projects</a>

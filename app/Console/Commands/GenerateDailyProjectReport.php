@@ -27,11 +27,21 @@ class GenerateDailyProjectReport extends Command
      */
     public function handle()
     {
-        $projects = Project::all();
+        $projects = Project::select('id', 'name', 'status', 'budget')->get();
+
+        $totalProjects = Project::count();
+
+        $pendingProjects = Project::where('status', 'pending')->count();
+        $completedProjects = Project::where('status', 'completed')->count();
+
+        $totalBudget = Project::sum('budget');
 
         $report = "Daily Project Report Generation" . "\n";
         $report .= "Generated At: " . now() . "\n";
-        $report .= "Total Projects: " . $projects->count() . "\n\n";
+        $report .= "Pending Projects: " . $pendingProjects . "\n";
+        $report .= "Completed Projects: " . $completedProjects . "\n";
+        $report .= "Total Budget: " . $totalBudget . "\n";
+        $report .= "Total Projects: " . $totalProjects . "\n\n";
 
         foreach ($projects as $project) {
             $report .= "Project ID: " . $project->id . "\n";

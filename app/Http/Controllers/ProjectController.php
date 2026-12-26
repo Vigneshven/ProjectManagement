@@ -10,10 +10,12 @@ use App\Http\Requests\CreateProjectTaskRequest;
 use App\Http\Requests\UpdateProjectRequest;
 use App\Http\Requests\UpdateProjectTaskRequest;
 use App\Jobs\GenerateProjectReport;
+use App\Mail\ProjectCreateMail;
 use App\Models\Project;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 
 class ProjectController extends Controller
@@ -90,6 +92,20 @@ class ProjectController extends Controller
         if (auth()->user()->role !== 'admin') {
             event(new ProjectCreated($project, auth()->user()));
         }
+
+        $adminEmail = User::where('role', 'admin')->pluck('email')->toArray();
+
+        if (!empty($adminEmail)) {
+            Mail::to($adminEmail)->queue(new ProjectCreateMail($project, auth()->user()));
+        }
+
+        /*
+        send mail after specific delay
+        if (!empty($adminEmail)) {
+            Mail::to($adminEmail)->later(now()->addSeconds(20), new ProjectCreateMail($project, auth()->user()));
+        }
+
+        */
 
         return redirect()->route('projects.index')->with('success', 'Project Created Successfully');
     }

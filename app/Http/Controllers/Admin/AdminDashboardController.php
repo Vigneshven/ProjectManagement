@@ -96,7 +96,13 @@ class AdminDashboardController extends Controller
 
     public function viewReport($filename)
     {
-        abort_unless(preg_match('/\Aproject-\d+_[a-zA-Z0-9 _-]+\.txt\z/', $filename), 404);
+        abort_unless(
+            preg_match(
+                '/\A(?:project-\d+_[a-zA-Z0-9 _-]+|daily-project-report-\d{4}-\d{2}-\d{2}-\d{2}-\d{2}-\d{2})\.txt\z/',
+                $filename
+            ),
+            404
+        );
 
         $path = 'reports/' . $filename;
 

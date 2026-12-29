@@ -14,6 +14,7 @@ use App\Mail\ProjectCreateMail;
 use App\Models\Project;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
@@ -96,7 +97,8 @@ class ProjectController extends Controller
         $adminEmail = User::where('role', 'admin')->pluck('email')->toArray();
 
         if (!empty($adminEmail)) {
-            Mail::to($adminEmail)->queue(new ProjectCreateMail($project, auth()->user()));
+            Mail::to($adminEmail)->queue((new ProjectCreateMail($project, auth()->user()))
+                ->onQueue('emails'));
         }
 
         /*
@@ -257,7 +259,13 @@ class ProjectController extends Controller
     // project report generate queue
     public function generateReport(Project $project)
     {
-        GenerateProjectReport::dispatch($project);
+
+        Bus::batch([
+            (new GenerateProjectReport($project)),
+        ])->name("Generated report for {$project->name}")
+            ->onQueue('reports')
+            ->dispatch();
+
 
         return redirect()
             ->back()

@@ -87,9 +87,10 @@ class AdminDashboardController extends Controller
 
         $batchname = 'Reports: ' . $projectName;
 
-        $batch = Bus::batch($projects->map(fn($project) => new GenerateProjectReport($project)))
+        $batch = Bus::batch($projects->map(fn($project) => (new GenerateProjectReport($project))->onQueue('reports')))
             ->name($projectName)
             ->allowFailures()
+            ->onQueue('reports')
             ->dispatch();
         return redirect()->back()->with('success', 'Selected project reports have been queued successfully');
     }

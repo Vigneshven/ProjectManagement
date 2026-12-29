@@ -87,6 +87,19 @@ Route::middleware('auth')->group(function () {
     Route::get('/projects-datatable', [ProjectDataTableController::class, 'index']);
 
     Route::middleware('check.role:admin,user')->prefix('projects')->group(function () {
+
+        // project trash
+
+        Route::get("/trash", [ProjectController::class, 'trash'])->name('projects.trash');
+
+        // project restore
+
+        Route::post("/{id}/restore", [ProjectController::class, 'restore'])->name('projects.restore');
+
+        // project force delete
+
+        Route::delete("/{id}/force-delete", [ProjectController::class, 'forceDelete'])->name('projects.force-delete');
+
         Route::get("/", [ProjectController::class, 'index'])->name('projects.index');
 
         Route::get("/create", [ProjectController::class, 'create'])->name('projects.create');

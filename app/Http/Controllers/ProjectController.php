@@ -243,6 +243,58 @@ class ProjectController extends Controller
 
         return redirect()->route('projects.index')->with('success', 'Project Deleted Successfully');
     }
+
+    /**
+     * Soft delete projects
+     */
+
+    public function trash()
+    {
+        $query = auth()->user()->role === 'admin' ?
+            Project::onlyTrashed()
+            : auth()->user()->projects()->onlyTrashed();
+
+        $projects = $query->get();
+
+        return view('projects.trash', compact('projects'));
+    }
+
+    /**
+     * Restore soft delete projects
+     */
+
+    public function restore($id)
+    {
+        $project = Project::onlyTrashed()->findOrFail($id);
+
+        if (
+            auth()->user()->role !== 'admin' &&
+            !$project->users()->where('users.id', auth()->id())->exists()
+        ) {
+            abort(403);
+        }
+
+        $project->restore();
+
+        return redirect()->route('projects.trash')
+            ->with('success', 'Project Created Successfully');
+    }
+
+    /**
+     * Delete Project Permanently
+     */
+
+    public function forceDelete($id)
+    {
+        abort_unless(auth()->user()->role === 'admin', 403);
+
+        $project = Project::onlyTrashed()->findOrFail($id);
+
+        $project->forceDelete();
+
+        return redirect()->route('projects.trash')
+            ->with('success', 'Project permanently deleted');
+    }
     /**
      * Remove the specified resource(task) from storage.
      */

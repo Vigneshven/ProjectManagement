@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Contracts\ProjectExporter;
 use App\Events\ProjectCreated;
+use App\Exceptions\ProjectNotFoundException;
 use App\Http\Requests\CreateProjectBulkTaskRequest;
 use App\Http\Requests\CreateProjectRequest;
 use App\Http\Requests\CreateProjectTaskRequest;
@@ -29,6 +30,7 @@ class ProjectController extends Controller
      */
     public function index(Request $request)
     {
+        throw new ProjectNotFoundException(80, 'Project 80 not found');
         //
         $query = auth()->user()->role === "admin" ? Project::query() : auth()->user()->projects();
 

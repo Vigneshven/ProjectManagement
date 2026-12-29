@@ -9,6 +9,7 @@
         "blade-ui-kit/blade-heroicons": "^2.7",
         "guzzlehttp/guzzle": "^7.2",
         "laravel/framework": "^10.10",
+        "laravel/horizon": "^5.51",
         "laravel/pulse": "^1.10",
         "laravel/reverb": "^1.13",
         "laravel/sanctum": "^3.3",

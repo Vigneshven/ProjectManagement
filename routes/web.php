@@ -168,3 +168,13 @@ Route::get('/test-scoped', function () {
         'same_instance' => $first === $second,
     ];
 });
+
+Route::post('/language/{locale}', function ($locale) {
+    if (!in_array($locale, ['en', 'ta'])) {
+        abort(404);
+    }
+
+    session(['locale' => $locale]);
+
+    return back();
+})->name('language.switch');

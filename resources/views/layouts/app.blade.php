@@ -110,24 +110,24 @@
 
 <nav id="navbar">
     @can('admin-access')
-        <a href="/admin/dashboard">Dashboard</a> |
+        <a href="/admin/dashboard">{{__('messages.dashboard')}}</a> |
     @endcan
 
-    <a href="/">Home</a> |
-    <a href="/about">About</a> |
-    <a href="/projects">Projects</a>
+    <a href="/">{{__('messages.home')}}</a> |
+    <a href="/about">{{__('messages.about')}}</a> |
+    <a href="/projects">{{__('messages.projects')}}</a>
     @can('admin-access')
     | <a href="{{ route('admin.export-center') }}">
-            Export Center
+            {{__('messages.export_center')}}
     </a>
     @endcan
     @guest
         <a href="{{ route('register') }}">
-            <span class="auth-btn">Register</span>
+            <span class="auth-btn">{{__('messages.register')}}</span>
         </a>
 
         <a href="{{ route('login') }}">
-            <span class="auth-btn">Login</span>
+            <span class="auth-btn">{{__('messages.login')}}</span>
         </a>
     @endguest
 
@@ -145,8 +145,8 @@
 
                 <div class="notification-panel" id="notificationPanel">
                     <div class="notification-panel-header">
-                        <h3>Notifications</h3>
-                        <span id="notificationUnreadCount">{{ $unreadNotificationsCount }} unread</span>
+                        <h3>{{__('messages.notifications')}}</h3>
+                        <span id="notificationUnreadCount">{{ $unreadNotificationsCount }} {{__('messages.unread')}}</span>
                     </div>
                     <div id="notificationList"
                     data-read-url="{{route('admin.notifications.read',['notification'=>'__notification_id__'])}}"
@@ -166,25 +166,35 @@
                                     @csrf
                                     @method('PATCH')
 
-                                    <button type="submit">Mark as read</button>
+                                    <button type="submit">{{__('messages.mark_as_read')}}</button>
                                 </form>
                             @endif
                         </div>
                     @empty
-                        <p class="empty-text">No notifications yet.</p>
+                        <p class="empty-text">{{__('messages.no_notifications')}}</p>
                     @endforelse
                     </div>
                 </div>
             </div>
         @endcan
 
-        <span>Welcome, {{ auth()->user()->name }}</span>
+        <span>{{__('messages.welcome')}}, {{ auth()->user()->name }}</span>
 
         <form action="{{ route('logout') }}" method="POST">
             @csrf
-            <button type="submit" class="logout-btn">Logout</button>
+            <button type="submit" class="logout-btn">{{__('messages.logout')}}</button>
         </form>
     @endauth
+       <form method="POST" action="{{ route('language.switch', ['locale' => 'en']) }}" id="languageForm">
+    @csrf
+     <label for="language">{{ __('messages.language') }}:</label>
+    <select onchange="document.getElementById('languageForm').action =
+        '{{ url('/language') }}/' + this.value;
+        document.getElementById('languageForm').submit();">
+        <option value="en" {{ app()->getLocale() === 'en' ? 'selected' : '' }}>English</option>
+        <option value="ta" {{ app()->getLocale() === 'ta' ? 'selected' : '' }}>தமிழ்</option>
+    </select>
+</form>
 </nav>
 
 </div>

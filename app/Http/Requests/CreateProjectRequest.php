@@ -32,4 +32,11 @@ class CreateProjectRequest extends FormRequest
             'document' => 'nullable|file|mimes:pdf,doc,docx,txt|max:5120',
         ];
     }
+
+    public function messages(): array
+    {
+        return [
+            'name.required' => __('messages.name_required'),
+        ];
+    }
 }

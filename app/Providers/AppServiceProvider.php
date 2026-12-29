@@ -13,6 +13,7 @@ use App\Services\ExcelProjectExporter;
 use App\Services\ExportConfiguration;
 use App\Services\ExportService;
 use App\Services\ExportTracker;
+use App\Services\ProjectMessageService;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\ServiceProvider;
 use View;
@@ -58,6 +59,12 @@ class AppServiceProvider extends ServiceProvider
         $this->app->when(ExportService::class)
             ->needs('$maxRecords')
             ->give("1000");
+
+        // facades service
+        $this->app->singleton(
+            'project-message',
+            ProjectMessageService::class
+        );
     }
 
     /**

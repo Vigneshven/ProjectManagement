@@ -14,10 +14,6 @@ use App\Services\ExportConfiguration;
 use App\Services\ExportService;
 use App\Services\ExportTracker;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Queue\Events\JobFailed;
-use Illuminate\Queue\Events\JobProcessed;
-use Illuminate\Queue\Events\JobProcessing;
-use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\ServiceProvider;
 use View;
 
@@ -92,29 +88,5 @@ class AppServiceProvider extends ServiceProvider
                 'unreadNotificationsCount' => $unreadNotificationsCount,
             ]);
         });
-
-        // queue event monitoring
-        Queue::before(function (JobProcessing $event) {
-            logger()->info('Queue job started', [
-                'job' => $event->job->resolveName(),
-                'queue' => $event->job->getQueue(),
-            ]);
-        });
-
-        Queue::after(function (JobProcessed $event) {
-            logger()->info('Queue job completed', [
-                'job' => $event->job->resolveName(),
-                'queue' => $event->job->getQueue(),
-            ]);
-        });
-
-        Queue::failing(function (JobFailed $event) {
-            logger()->info('Queue job failed', [
-                'job' => $event->job->resolveName(),
-                'queue' => $event->job->getQueue(),
-                'exception' => $event->exception->getMessage(),
-            ]);
-        });
-
     }
 }

@@ -97,7 +97,9 @@ return [
     */
 
     'waits' => [
+        'redis:email' => 60,
         'redis:default' => 60,
+        'redis:reports' => 60,
     ],
 
     /*
@@ -199,16 +201,24 @@ return [
     'defaults' => [
         'supervisor-1' => [
             'connection' => 'redis',
-            'queue' => ['emails', 'default', 'reports'],
+            'queue' => ['emails'],
             'balance' => 'auto',
             'autoScalingStrategy' => 'time',
             'maxProcesses' => 1,
             'maxTime' => 0,
             'maxJobs' => 0,
             'memory' => 128,
-            'tries' => 1,
-            'timeout' => 60,
+            'tries' => 2,
+            'timeout' => 30,
             'nice' => 0,
+        ],
+        'supervisor-2' => [
+            'connection' => 'redis',
+            'queue' => ['default', 'reports'],
+            'balance' => 'simple',
+            'maxProcesses' => 2,
+            'tries' => 4,
+            'timeout' => 90,
         ],
     ],
 

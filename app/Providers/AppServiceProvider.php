@@ -13,7 +13,9 @@ use App\Services\ExcelProjectExporter;
 use App\Services\ExportConfiguration;
 use App\Services\ExportService;
 use App\Services\ExportTracker;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
 use Illuminate\Support\ServiceProvider;
 use View;
 
@@ -87,6 +89,20 @@ class AppServiceProvider extends ServiceProvider
                 'notifications' => $notifications,
                 'unreadNotificationsCount' => $unreadNotificationsCount,
             ]);
+        });
+
+        // macro - to add custom methods in collection,request,query builder
+
+        // using collection
+        Collection::macro('uppercaseNames', function () {
+            return $this->map(function ($item) {
+                return strtoupper($item);
+            });
+        });
+
+        // using query builder
+        Builder::macro('completedProjects', function () {
+            return $this->where('status', 'completed');
         });
     }
 }

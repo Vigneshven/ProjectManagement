@@ -62,4 +62,13 @@ class GenerateProjectReport implements ShouldQueue
         Storage::put("reports/project-{$project->id}_{$project->name}.txt", $report);
 
     }
+    // for adding custom tags in horizon
+    public function tags(): array
+    {
+        return [
+            'project-report',
+            'project:' . $this->project->id,
+            'status:' . $this->project->status,
+        ];
+    }
 }

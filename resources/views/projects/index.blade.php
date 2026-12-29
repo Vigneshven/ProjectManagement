@@ -15,7 +15,15 @@
                     <p><span style="font-weight: bold;">Note:</span>You don't have access to the project workspace</p>
                 @endcanany
             </div>
-            <a href="{{ route('projects.create') }}" class="btn-create">Create Project</a>
+            <div style="display: flex; gap: 10px;">
+                <a href="{{ route('projects.trash') }}" class="btn-create">
+                    View Trash
+                </a>
+
+                <a href="{{ route('projects.create') }}" class="btn-create">
+                    Create Project
+                </a>
+            </div>
         </div>
         @if (session('success'))
             <div class="alert-success">{{ session('success') }}</div>

@@ -193,7 +193,7 @@
     background-color: #dc2626;
 }
 
-.btn-generate-report{
+.btn-generate-report {
     background-color: #4057af;
 }
 
@@ -201,5 +201,12 @@
     margin: 0;
 }
 
-.generate-form button{
+/* restore and permant delete btn */
+
+.restore-btn {
+    background-color: #2563eb;
+}
+
+.delete-permant-btn {
+    background-color: #dc2626;
 }

@@ -85,6 +85,22 @@
                 </div>
             </div>
             <div class="form-group">
+                   <label for="github_repo">GitHub Repository</label>
+
+                   <select name="github_repo" id="github_repo">
+                   <option value="">No GitHub repository</option>
+
+                   @foreach ($githubRepositories as $repo)
+                   <option
+                    value="{{ $repo['url'] }}"
+                    {{ old('github_repo', $project->github_repo ?? '') === $repo['url'] ? 'selected' : '' }}
+                   >
+                    {{ $repo['name'] }}
+                   </option>
+                   @endforeach
+                   </select>
+               </div>
+            <div class="form-group">
                    <label for="document">Replace Project Document:</label>
 
                    @if ($project->document)

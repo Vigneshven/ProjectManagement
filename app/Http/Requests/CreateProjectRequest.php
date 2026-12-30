@@ -31,6 +31,11 @@ class CreateProjectRequest extends FormRequest
             'end_date' => ['nullable', 'date', new ValidProjectDateRange($this->input('start_date'))],
             'users' => 'nullable|array',
             'users.*' => 'exists:users,id',
+            'github_repo' => [
+                'nullable',
+                'url',
+                'regex:/^https:\/\/github\.com\/[^\/]+\/[^\/]+\/?$/',
+            ],
             'document' => 'nullable|file|mimes:pdf,doc,docx,txt|max:5120',
         ];
     }

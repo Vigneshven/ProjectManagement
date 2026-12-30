@@ -28,9 +28,14 @@ class UpdateProjectRequest extends FormRequest
             'status' => 'required|in:pending,in_progress,completed',
             'budget' => 'nullable|numeric|min:0|decimal:2',
             'start_date' => 'nullable|date',
-            'end_date' => ['nullable','date',new ValidProjectDateRange($this->input('start_date'))],
+            'end_date' => ['nullable', 'date', new ValidProjectDateRange($this->input('start_date'))],
             'users' => 'nullable|array',
             'users.*' => 'exists:users,id',
+            'github_repo' => [
+                'nullable',
+                'url',
+                'regex:/^https:\/\/github\.com\/[^\/]+\/[^\/]+\/?$/',
+            ],
             'document' => 'nullable|file|mimes:pdf,doc,docx,txt|max:5120',
         ];
     }

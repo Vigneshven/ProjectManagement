@@ -78,6 +78,7 @@
                             <th rowspan="2">Project Budget</th>
                             <th rowspan="2">Description</th>
                             <th rowspan="2">Status</th>
+                            <th rowspan="2">Git Commits</th>
                             <th rowspan="2">Start Date</th>
                             <th rowspan="2">End Date</th>
                             <th rowspan="2">Has Task</th>

@@ -7,7 +7,8 @@
     <div class="form-card">
         <h1 class="form-title">Create New Project</h1>
 
-        <form action="{{ route('projects.store') }}" method="post" class="project-form" enctype="multipart/form-data" novalidate>
+        <form action="{{ route('projects.store') }}" method="post" class="project-form" enctype="multipart/form-data"
+            novalidate>
 
             @csrf
 
@@ -55,8 +56,7 @@
             @endif
             <div class="form-group">
                 <label for="budget">Project Budget: </label>
-                <input type="number" name="budget"
-                    value="{{ old('budget') }}" />
+                <input type="number" name="budget" value="{{ old('budget') }}" />
                 @error('budget')
                     <span class="error-text">{{ $message }}</span>
                 @enderror
@@ -77,6 +77,19 @@
                         <span class="error-text">{{ $message }}</span>
                     @enderror
                 </div>
+            </div>
+            <div class="form-group">
+                <label for="github_repo">GitHub Repository</label>
+
+                <select name="github_repo" id="github_repo">
+                    <option value="">No GitHub repository</option>
+
+                    @foreach ($githubRepositories as $repo)
+                        <option value="{{ $repo['url'] }}" {{ old('github_repo', $project->github_repo ?? '') === $repo['url'] ? 'selected' : '' }}>
+                            {{ $repo['name'] }}
+                        </option>
+                    @endforeach
+                </select>
             </div>
             <div class="form-row">
                 <div class="form-group">

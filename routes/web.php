@@ -5,10 +5,13 @@ use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\AdminProjectController;
 use App\Http\Controllers\Api\ProjectDataTableController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\GitHubCommitController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\TaskController;
 use App\Http\Controllers\TaskDataTableController;
 use App\Services\ExportTracker;
+use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -159,6 +162,10 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
+
+    // external api
+
+    Route::get('/github-commits', [GitHubCommitController::class, 'index']);
 });
 
 Route::fallback(function () {

@@ -13,9 +13,11 @@ use App\Jobs\GenerateProjectReport;
 use App\Mail\ProjectCreateMail;
 use App\Models\Project;
 use App\Models\User;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 
@@ -62,7 +64,9 @@ class ProjectController extends Controller
             User::where('role', '!=', 'admin')->get()
             : collect();
 
-        return view('projects.create', compact('users'));
+        $githubRepositories = $this->getGithubRepositories();
+
+        return view('projects.create', compact('users', 'githubRepositories'));
     }
 
     /**
@@ -188,7 +192,9 @@ class ProjectController extends Controller
 
         $selectedUsers = $project->users->pluck('id')->toArray();
 
-        return view('projects.edit', compact('project', 'users', 'selectedUsers'));
+        $githubRepositories = $this->getGithubRepositories();
+
+        return view('projects.edit', compact('project', 'users', 'selectedUsers', 'githubRepositories'));
     }
 
     /**
@@ -322,6 +328,49 @@ class ProjectController extends Controller
         return redirect()
             ->back()
             ->with('success', 'Project report generation has been queued successfully');
+    }
+
+    // get git repos
+
+    private function getGithubRepositories(): array
+    {
+        $repositories = [];
+        $page = 1;
+
+        try {
+            do {
+                $response = Http::timeout(5)->get(
+                    'https://api.github.com/users/Vigneshven/repos',
+                    [
+                        'per_page' => 100,
+                        'page' => $page,
+                        'type' => 'owner',
+                        'sort' => 'updated',
+                    ]
+                );
+
+                if ($response->failed()) {
+                    return [];
+                }
+
+                $data = $response->json();
+
+                $repositories = array_merge(
+                    $repositories,
+                    collect($data)->map(fn($repo) => [
+                        'name' => $repo['full_name'],
+                        'url' => $repo['html_url'],
+                    ])->toArray()
+                );
+
+                $page++;
+
+            } while (count($data) === 100);
+        } catch (ConnectionException $e) {
+            return [];
+        }
+
+        return $repositories;
     }
 
 }

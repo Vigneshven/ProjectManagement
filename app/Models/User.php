@@ -45,7 +45,10 @@ class User extends Authenticatable
 
     public function projects()
     {
-        return $this->belongsToMany(Project::class);
+        return $this->belongsToMany(Project::class)
+            ->using(ProjectUser::class)
+            ->withPivot('project_role')
+            ->withTimestamps();
     }
 
     public function image()

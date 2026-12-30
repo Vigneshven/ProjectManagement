@@ -59,6 +59,7 @@ class Project extends Model
     public function users()
     {
         return $this->belongsToMany(User::class)
+            ->using(ProjectUser::class)
             ->withTimestamps()
             ->withPivot('project_role');
     }

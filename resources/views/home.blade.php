@@ -1,10 +1,12 @@
 @extends('layouts.app')
 
-@section('title','Home Page')
+@section('title', 'Home Page')
 
 @section('content')
-<h1>
-    Welcome to Project Management
-</h1>
+    <x-info-card>
+        <h1>
+            Welcome to Project Management
+        </h1>
 
+    </x-info-card>
 @endsection

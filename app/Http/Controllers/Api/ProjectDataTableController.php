@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Project;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Blade;
 use Yajra\DataTables\Facades\DataTables;
 
 class ProjectDataTableController extends Controller
@@ -119,12 +120,10 @@ class ProjectDataTableController extends Controller
         }
 
         return DataTables::eloquent($query)->editColumn('status', function ($project) {
-            return match ($project->status) {
-                'pending' => 'Pending',
-                'in_progress' => 'In-Progress',
-                'completed' => 'Completed',
-                default => $project->status,
-            };
+            return Blade::render(
+                '<x-project-status :status="$status"/>',
+                ['status' => $project->status]
+            );
         })->editColumn('budget', function ($project) {
             return number_format($project->budget ?? 0, 2);
         })->editColumn('start_date', function ($project) {
@@ -224,6 +223,6 @@ class ProjectDataTableController extends Controller
         </div>
     ';
 
-        })->rawColumns(['actions'])->toJson();
+        })->rawColumns(['actions', 'status'])->toJson();
     }
 }

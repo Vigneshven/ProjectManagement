@@ -37,7 +37,9 @@
                             <tr>
                                 <td>{{ $project->id }}</td>
                                 <td>{{ $project->name }}</td>
-                                <td>{{ $project->status }}</td>
+                                <td>
+                                    <x-project-status :status="$project->status" />
+                                </td>
                                 <td>{{ $project->deleted_at }}</td>
                                 <td class="actions-btn">
                                     <form action="{{ route('projects.restore', $project->id) }}" method="POST"

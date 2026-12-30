@@ -39,7 +39,6 @@
                                 <td>{{ $project->name }}</td>
                                 <td>{{ $project->status }}</td>
                                 <td>{{ $project->deleted_at }}</td>
-                                <td>
                                 <td class="actions-btn">
                                     <form action="{{ route('projects.restore', $project->id) }}" method="POST"
                                         style="display:inline;">
@@ -56,7 +55,6 @@
                                             <button type="submit" class="delete-permant-btn">Permanently Delete</button>
                                         </form>
                                     @endcan
-                                </td>
                                 </td>
                             </tr>
                         @endforeach

@@ -14,6 +14,7 @@ class Task extends Model
         'description',
         'status',
         'budget',
+        'github_branch',
     ];
 
     public function project()

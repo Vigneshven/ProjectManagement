@@ -156,6 +156,13 @@ Route::middleware('auth')->group(function () {
 
         Route::post('/{project}/tasks/{task}/comments', [TaskController::class, 'storeComment'])
             ->name('projects.tasks.comment.store');
+
+        // create GitHub branch for task
+
+        Route::post('/{project}/tasks/{task}/github-branch', [
+            TaskController::class,
+            'createGithubBranch'
+        ])->name('projects.tasks.github-branch');
     });
 
     // auth - logout

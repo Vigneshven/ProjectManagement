@@ -4,17 +4,15 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Project;
-use Http;
-use Illuminate\Http\Client\ConnectionException;
+use App\Services\GitHubService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Blade;
-use Illuminate\Support\Facades\Cache;
 use Yajra\DataTables\Facades\DataTables;
 
 class ProjectDataTableController extends Controller
 {
     //
-    public function index(Request $request)
+    public function index(Request $request, GitHubService $githubService)
     {
         $validated = $request->validate([
             'name' => 'nullable|string|max:100',
@@ -127,52 +125,12 @@ class ProjectDataTableController extends Controller
                 '<x-project-status :status="$status"/>',
                 ['status' => $project->status]
             );
-        })->addColumn('github_commit', function ($project) {
+        })->addColumn('github_commit', function ($project) use ($githubService) {
             if (!$project->github_repo) {
                 return 'Not linked';
             }
-            $path = parse_url($project->github_repo, PHP_URL_PATH);
-            $parts = explode('/', trim($path, '/'));
 
-            if (count($parts) !== 2) {
-                return 'Invalid repository';
-            }
-
-            [$owner, $repo] = $parts;
-
-            $message = Cache::remember(
-                "github_commit_{$owner}_{$repo}",
-                now()->addMinutes(5),
-                function () use ($owner, $repo) {
-                    try {
-                        $response = Http::timeout(10)
-                            ->accept('application/vnd.github+json')
-                            ->withHeaders([
-                                'User-Agent' => 'ProjectManagement',
-                            ])
-                            ->get(
-                                "https://api.github.com/repos/{$owner}/{$repo}/commits",
-                                ['per_page' => 1]
-                            );
-
-                        if ($response->successful()) {
-                            $commit = $response->json()[0] ?? null;
-
-                            return $commit
-                                ? $commit['commit']['message']
-                                : 'No commits yet';
-                        }
-
-                    } catch (ConnectionException $e) {
-                        \Log::error('GitHub connection failed', [
-                            'message' => $e->getMessage(),
-                            'repository' => "{$owner}/{$repo}",
-                        ]);
-                    }
-
-                    return 'Unable to fetch commit';
-                }
-            );
+            $message = $githubService->getLatestCommit($project->github_repo);
 
             return '<span class="github-commit-message" title="' . e($message) . '">'
                 . e($message)

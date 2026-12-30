@@ -1,12 +1,12 @@
 @extends('layouts.app')
 
-@section('title','About Page')
+@section('title', 'About Page')
 
 
 @section('content')
-
-<h1>
-    About Page
-</h1>
-
+    <x-info-card>
+        <h1>
+            About Page
+        </h1>
+    </x-info-card>
 @endsection

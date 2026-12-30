@@ -8,12 +8,14 @@
         <div class="header">
             <div>
                 <h1>All Projects</h1>
-                <p>Manage your project by Edit and View</p>
-                @canany(['admin-access', 'view-projects'])
-                    <p><span style="font-weight: bold;">Note:</span>You have access to the project workspace</p>
-                @else
-                    <p><span style="font-weight: bold;">Note:</span>You don't have access to the project workspace</p>
-                @endcanany
+                <x-project-card class="mb-3">
+                    <p>Manage your project by Edit and View</p>
+                    @canany(['admin-access', 'view-projects'])
+                        <p><span style="font-weight: bold;">Note:</span>You have access to the project workspace</p>
+                    @else
+                        <p><span style="font-weight: bold;">Note:</span>You don't have access to the project workspace</p>
+                    @endcanany
+                </x-project-card>
             </div>
             <div style="display: flex; gap: 10px;">
                 <a href="{{ route('projects.trash') }}" class="btn-create">
@@ -26,7 +28,7 @@
             </div>
         </div>
         @if (session('success'))
-            <div class="alert-success">{{ session('success') }}</div>
+            <x-flash-message :message="session('success')" />
         @endif
         <div class="search-filters">
             <div class="form-group">

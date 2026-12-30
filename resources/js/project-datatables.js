@@ -52,6 +52,7 @@ const table = new DataTable('#projects-table', {
         {data:'budget',name:'budget'},
         {data:'description',name:'description'},
         {data:'status',name:'status'},
+        {data:'github_commit',name:'github_commit'},
         {data:'start_date',name:'start_date'},
         {data:'end_date',name:'end_date'},
         {data: 'tasks_exists',name: 'tasks_exists',searchable: false},

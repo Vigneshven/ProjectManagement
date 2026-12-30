@@ -9,7 +9,6 @@
         <div class="form-group">
             <label for="task-title">Task Title *</label>
             <input type="text" id="task-title" name="title" value="{{ old('title') }}">
-            <small id="task-title-error" class="error-message"></small>
             @error('title')
                 <small class="error-message">{{ $message }}</small>
             @enderror

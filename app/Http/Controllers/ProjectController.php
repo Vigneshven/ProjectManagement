@@ -13,11 +13,10 @@ use App\Jobs\GenerateProjectReport;
 use App\Mail\ProjectCreateMail;
 use App\Models\Project;
 use App\Models\User;
-use Illuminate\Http\Client\ConnectionException;
+use App\Services\GitHubService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 
@@ -57,14 +56,14 @@ class ProjectController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+    public function create(GitHubService $githubService)
     {
         //
         $users = auth()->user()->role === 'admin' ?
             User::where('role', '!=', 'admin')->get()
             : collect();
 
-        $githubRepositories = $this->getGithubRepositories();
+        $githubRepositories = $githubService->getRepositories();
 
         return view('projects.create', compact('users', 'githubRepositories'));
     }
@@ -184,7 +183,7 @@ class ProjectController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Project $project)
+    public function edit(Project $project, GitHubService $githubService)
     {
         $users = auth()->user()->role === 'admin'
             ? User::where('role', '!=', 'admin')->get()
@@ -192,7 +191,7 @@ class ProjectController extends Controller
 
         $selectedUsers = $project->users->pluck('id')->toArray();
 
-        $githubRepositories = $this->getGithubRepositories();
+        $githubRepositories = $githubService->getRepositories();
 
         return view('projects.edit', compact('project', 'users', 'selectedUsers', 'githubRepositories'));
     }
@@ -329,48 +328,4 @@ class ProjectController extends Controller
             ->back()
             ->with('success', 'Project report generation has been queued successfully');
     }
-
-    // get git repos
-
-    private function getGithubRepositories(): array
-    {
-        $repositories = [];
-        $page = 1;
-
-        try {
-            do {
-                $response = Http::timeout(5)->get(
-                    'https://api.github.com/users/Vigneshven/repos',
-                    [
-                        'per_page' => 100,
-                        'page' => $page,
-                        'type' => 'owner',
-                        'sort' => 'updated',
-                    ]
-                );
-
-                if ($response->failed()) {
-                    return [];
-                }
-
-                $data = $response->json();
-
-                $repositories = array_merge(
-                    $repositories,
-                    collect($data)->map(fn($repo) => [
-                        'name' => $repo['full_name'],
-                        'url' => $repo['html_url'],
-                    ])->toArray()
-                );
-
-                $page++;
-
-            } while (count($data) === 100);
-        } catch (ConnectionException $e) {
-            return [];
-        }
-
-        return $repositories;
-    }
-
 }

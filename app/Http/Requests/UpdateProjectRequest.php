@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Rules\ValidProjectDateRange;
 use Illuminate\Foundation\Http\FormRequest;
 
 class UpdateProjectRequest extends FormRequest
@@ -26,7 +27,7 @@ class UpdateProjectRequest extends FormRequest
             'description' => 'nullable|string',
             'status' => 'required|in:pending,in_progress,completed',
             'start_date' => 'nullable|date',
-            'end_date' => 'nullable|date|after_or_equal:start_date',
+            'end_date' => ['nullable','date',new ValidProjectDateRange($this->input('start_date'))],
             'users' => 'nullable|array',
             'users.*' => 'exists:users,id',
             'document' => 'nullable|file|mimes:pdf,doc,docx,txt|max:5120',

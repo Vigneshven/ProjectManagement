@@ -12,6 +12,16 @@ const taskCommentForm = document.querySelector("#task-comment-form");
 const taskCommentInput = document.querySelector("#task-comment-input");
 const taskCommentError = document.querySelector("#task-comment-error");
 
+// git action
+const taskGithubSection = document.querySelector("#task-github-section");
+const taskGithubBranch = document.querySelector("#task-github-branch");
+const createGithubBranchButton = document.querySelector(
+    "#create-github-branch",
+);
+const taskGithubCommitsList = document.querySelector(
+    "#task-github-commits-list",
+);
+
 let currentTaskId = null;
 let currentTaskChannel = null;
 let currentTaskPresence = null;
@@ -133,6 +143,21 @@ document.addEventListener("click", async (event) => {
         const result = await response.json();
         const task = result.data;
 
+        taskGithubSection.hidden = false;
+
+        if (task.github_branch) {
+            const branchText = document.createElement("p");
+            branchText.textContent = `Branch: ${task.github_branch}`;
+
+            taskGithubBranch.replaceChildren(branchText);
+            createGithubBranchButton.hidden = true;
+        } else {
+            taskGithubBranch.textContent = "No branch linked yet.";
+            createGithubBranchButton.hidden = false;
+        }
+
+        renderGithubCommits(task.commits);
+
         const title = document.createElement("h3");
         title.textContent = task.title;
 
@@ -232,6 +257,104 @@ taskCommentInput.addEventListener("input", () => {
     currentTaskPresence.whisper("typing", {
         name: taskCommentForm.dataset.userName,
     });
+});
+
+function renderGithubCommits(commits) {
+    taskGithubCommitsList.replaceChildren();
+
+    if (!commits || commits.length === 0) {
+        taskGithubCommitsList.textContent = "No commits available.";
+        return;
+    }
+
+    commits.forEach((commit) => {
+        const item = document.createElement("div");
+        item.classList.add("github-commit-item");
+
+        const message = document.createElement("p");
+        message.textContent = commit.message;
+
+        const author = document.createElement("small");
+        author.textContent = `By ${commit.author}`;
+
+        const date = document.createElement("small");
+        date.textContent = commit.date
+            ? new Date(commit.date).toLocaleString()
+            : "Unknown date";
+
+        const link = document.createElement("a");
+        link.href = commit.url;
+        link.textContent = commit.sha;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+
+        item.append(message, author, date, link);
+        taskGithubCommitsList.appendChild(item);
+    });
+}
+
+// git branch create
+createGithubBranchButton.addEventListener("click", async () => {
+    if (!currentTaskId) return;
+
+    const branchName = prompt(
+        "Enter branch name:",
+        `feature/task-${currentTaskId}`,
+    );
+
+    if (!branchName || !branchName.trim()) return;
+
+    const baseBranch = prompt("Enter base branch:", "main");
+
+    if (!baseBranch || !baseBranch.trim()) return;
+
+    createGithubBranchButton.disabled = true;
+    createGithubBranchButton.textContent = "Creating branch...";
+
+    try {
+        const response = await fetch(
+            `/projects/${projectId}/tasks/${currentTaskId}/github-branch`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Accept: "application/json",
+                    "X-Requested-With": "XMLHttpRequest",
+                    "X-XSRF-TOKEN": decodeURIComponent(
+                        document.cookie
+                            .split("; ")
+                            .find((row) => row.startsWith("XSRF-TOKEN="))
+                            ?.split("=")[1] || "",
+                    ),
+                },
+                body: JSON.stringify({
+                    branch_name: branchName.trim(),
+                    base_branch: baseBranch.trim(),
+                }),
+            },
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                result.message || "Unable to create GitHub branch.",
+            );
+        }
+
+        const branchText = document.createElement("p");
+        branchText.textContent = `Branch: ${result.data.branch}`;
+
+        taskGithubBranch.replaceChildren(branchText);
+        createGithubBranchButton.hidden = true;
+
+        alert(result.message);
+    } catch (error) {
+        alert(error.message);
+    } finally {
+        createGithubBranchButton.disabled = false;
+        createGithubBranchButton.textContent = "Create GitHub Branch";
+    }
 });
 
 closeDrawerButton.addEventListener("click", closeTaskDrawer);

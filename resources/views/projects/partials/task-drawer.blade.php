@@ -22,5 +22,24 @@
                 <p id="task-comment-error"></p>
             </form>
         </div>
+        <div id="task-github-section" class="task-github-section" hidden>
+            <h3>GitHub Development</h3>
+
+            <div id="task-github-branch">
+                <p>No branch linked yet.</p>
+            </div>
+
+            <button type="button" id="create-github-branch">
+                <i class="fa-solid fa-code-branch"></i>
+                Create GitHub Branch
+            </button>
+
+            <div id="task-github-commits" class="task-github-commits">
+                <h4>Branch Commits</h4>
+                <div id="task-github-commits-list">
+                    <p>No commits available.</p>
+                </div>
+            </div>
+        </div>
     </div>
 </aside>

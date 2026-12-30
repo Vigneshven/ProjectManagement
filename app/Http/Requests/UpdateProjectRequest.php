@@ -26,6 +26,7 @@ class UpdateProjectRequest extends FormRequest
             'name' => 'required|string|max:100',
             'description' => 'nullable|string',
             'status' => 'required|in:pending,in_progress,completed',
+            'budget' => 'nullable|numeric|min:0|decimal:2',
             'start_date' => 'nullable|date',
             'end_date' => ['nullable','date',new ValidProjectDateRange($this->input('start_date'))],
             'users' => 'nullable|array',

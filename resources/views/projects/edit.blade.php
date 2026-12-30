@@ -7,7 +7,7 @@
     <div class="form-card">
         <h1 class="form-title">Edit Project Details</h1>
 
-        <form action="{{ route('projects.update', $project->id) }}" method="post" class="project-form"enctype="multipart/form-data">
+        <form action="{{ route('projects.update', $project->id) }}" method="post" class="project-form"enctype="multipart/form-data" novalidate>
             @csrf
             @method('PUT')
             <div class="form-group">
@@ -57,6 +57,14 @@
                     @enderror
                 </div>
             @endif
+            <div class="form-group">
+                <label for="budget">Project Budget: </label>
+                <input type="number" name="budget"
+                    value="{{ old('budget', $project->budget) }}" />
+                @error('budget')
+                    <span class="error-text">{{ $message }}</span>
+                @enderror
+            </div>
             <div class="form-row">
                 <div class="form-group">
                     <label for="start_date">Start Date: </label>

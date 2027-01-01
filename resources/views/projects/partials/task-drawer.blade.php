@@ -34,6 +34,23 @@
                 Create GitHub Branch
             </button>
 
+            <button type="button" id="link-github-branch">
+                <i class="fa-solid fa-link"></i>
+                Link Existing Branch
+            </button>
+
+            <div id="link-github-branch-container" hidden>
+                <label for="existing-github-branch">Select Existing Branch</label>
+
+                <select id="existing-github-branch">
+                    <option value="">Choose a branch</option>
+                </select>
+
+                <button type="button" id="confirm-link-github-branch">
+                    Link Branch
+                </button>
+            </div>
+
             <div id="task-github-commits" class="task-github-commits">
                 <h4>Branch Commits</h4>
                 <div id="task-github-commits-list">

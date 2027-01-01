@@ -163,6 +163,18 @@ Route::middleware('auth')->group(function () {
             TaskController::class,
             'createGithubBranch'
         ])->name('projects.tasks.github-branch');
+
+        // get existing branch if its have linked repo
+
+        Route::get(
+            '/{project}/github-branches',
+            [TaskController::class, 'getGithubBranches']
+        )->name('projects.github-branches');
+
+        Route::post(
+            '/{project}/tasks/{task}/github-branch/link',
+            [TaskController::class, 'linkGithubBranch']
+        )->name('projects.tasks.github-branch.link');
     });
 
     // auth - logout

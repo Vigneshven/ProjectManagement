@@ -15,23 +15,18 @@ class TaskController extends Controller
     {
         $task = $project->tasks()->with('comments.user')->findOrFail($task->id);
 
-        if ($task->github_branch && $project->github_repo) {
-            $exists = $githubService->branchExists(
-                $project->github_repo,
-                $task->github_branch
-            );
-
-            if ($exists === false) {
-                $task->update([
-                    'github_branch' => null,
-                ]);
-            }
-        }
-
         $commits = [];
 
         if ($task->github_branch && $project->github_repo) {
-            $commits = $githubService->getBranchCommits(
+            $commits = $githubService->branchExists(
+                $project->github_repo,
+                $task->github_branch
+            );
+        }
+
+
+        if ($task->github_branch && $project->github_repo) {
+            $commits = $githubService->getPullRequestCommits(
                 $project->github_repo,
                 $task->github_branch
             );
@@ -145,5 +140,68 @@ class TaskController extends Controller
                 'branch' => $task->github_branch,
             ],
         ], 201);
+    }
+
+    public function getGithubBranches(
+        Project $project,
+        GitHubService $githubService
+    ) {
+        if (!$project->github_repo) {
+            return response()->json([
+                'message' => 'No GitHub repository linked to this project.',
+            ], 422);
+        }
+
+        $branches = $githubService->getBranches($project->github_repo);
+
+        return response()->json([
+            'branches' => $branches,
+        ]);
+    }
+
+    public function linkGithubBranch(
+        Request $request,
+        Project $project,
+        Task $task,
+        GitHubService $githubService
+    ) {
+        $validated = $request->validate([
+            'branch_name' => ['required', 'string', 'max:100'],
+        ]);
+
+        $task = $project->tasks()->findOrFail($task->id);
+
+        if (!$project->github_repo) {
+            return response()->json([
+                'message' => 'No GitHub repository linked to this project.',
+            ], 422);
+        }
+
+        if ($task->github_branch) {
+            return response()->json([
+                'message' => 'A branch is already linked to this task.',
+            ], 422);
+        }
+
+        $exists = $githubService->branchExists(
+            $project->github_repo,
+            $validated['branch_name']
+        );
+
+        if ($exists !== true) {
+            return response()->json([
+                'message' => 'Unable to verify the selected GitHub branch.',
+            ], 422);
+        }
+
+        $task->update([
+            'github_branch' => $validated['branch_name'],
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'branch' => $task->github_branch,
+            'message' => 'Existing GitHub branch linked successfully.',
+        ]);
     }
 }

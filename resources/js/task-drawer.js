@@ -21,6 +21,16 @@ const createGithubBranchButton = document.querySelector(
 const taskGithubCommitsList = document.querySelector(
     "#task-github-commits-list",
 );
+const linkGithubBranchButton = document.querySelector("#link-github-branch");
+const linkGithubBranchContainer = document.querySelector(
+    "#link-github-branch-container",
+);
+const existingGithubBranchSelect = document.querySelector(
+    "#existing-github-branch",
+);
+const confirmLinkGithubBranchButton = document.querySelector(
+    "#confirm-link-github-branch",
+);
 
 let currentTaskId = null;
 let currentTaskChannel = null;
@@ -263,7 +273,8 @@ function renderGithubCommits(commits) {
     taskGithubCommitsList.replaceChildren();
 
     if (!commits || commits.length === 0) {
-        taskGithubCommitsList.textContent = "No commits available.";
+        taskGithubCommitsList.textContent =
+            "No commits ahead of main. All branch changes may already be merged.";
         return;
     }
 
@@ -354,6 +365,97 @@ createGithubBranchButton.addEventListener("click", async () => {
     } finally {
         createGithubBranchButton.disabled = false;
         createGithubBranchButton.textContent = "Create GitHub Branch";
+    }
+});
+
+// for shows linked repo branches
+linkGithubBranchButton.addEventListener("click", async () => {
+    try {
+        const response = await fetch(`/projects/${projectId}/github-branches`);
+        const result = await response.json();
+
+        if (!response.ok) {
+            alert(result.message || "Unable to fetch branches.");
+            return;
+        }
+
+        if (!result.branches.length) {
+            alert("No branches found.");
+            return;
+        }
+
+        existingGithubBranchSelect.replaceChildren();
+
+        const defaultOption = document.createElement("option");
+        defaultOption.value = "";
+        defaultOption.textContent = "Choose a branch";
+        existingGithubBranchSelect.appendChild(defaultOption);
+
+        result.branches.forEach((branch) => {
+            const option = document.createElement("option");
+            option.value = branch;
+            option.textContent = branch;
+
+            existingGithubBranchSelect.appendChild(option);
+        });
+
+        linkGithubBranchContainer.hidden = false;
+    } catch (error) {
+        console.error("Error fetching GitHub branches:", error);
+        alert("Something went wrong while fetching branches.");
+    }
+});
+
+confirmLinkGithubBranchButton.addEventListener("click", async () => {
+    const branchName = existingGithubBranchSelect.value;
+
+    if (!branchName) {
+        alert("Please select a branch.");
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `/projects/${projectId}/tasks/${currentTaskId}/github-branch/link`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Accept: "application/json",
+                    "X-XSRF-TOKEN": decodeURIComponent(
+                        document.cookie
+                            .split("; ")
+                            .find((row) => row.startsWith("XSRF-TOKEN="))
+                            ?.split("=")[1] || "",
+                    ),
+                },
+                body: JSON.stringify({
+                    branch_name: branchName,
+                }),
+            },
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            alert(result.message || "Unable to link branch.");
+            return;
+        }
+
+        // Update the GitHub section.
+        const branchText = document.createElement("p");
+        branchText.textContent = `Branch: ${result.branch}`;
+
+        taskGithubBranch.replaceChildren(branchText);
+
+        createGithubBranchButton.hidden = true;
+        linkGithubBranchButton.hidden = true;
+        linkGithubBranchContainer.hidden = true;
+
+        alert(result.message);
+    } catch (error) {
+        console.error("Error linking GitHub branch:", error);
+        alert("Something went wrong while linking the branch.");
     }
 });
 

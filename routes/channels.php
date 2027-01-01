@@ -25,6 +25,13 @@ Broadcast::channel('admin.{id}', function ($user, $id) {
 
 
 Broadcast::channel('projects.{projectId}', function ($user, $projectId) {
+    if ($user->role === 'admin') {
+        return [
+            'id' => $user->id,
+            'name' => $user->name,
+        ];
+    }
+
     return $user->projects()
         ->where('projects.id', $projectId)
         ->exists() ?
@@ -40,6 +47,13 @@ Broadcast::channel('tasks.{taskId}', function ($user, $taskId) {
 
     if (!$task) {
         return false;
+    }
+
+    if ($user->role === 'admin') {
+        return [
+            'id' => $user->id,
+            'name' => $user->name,
+        ];
     }
 
     return $user->projects()

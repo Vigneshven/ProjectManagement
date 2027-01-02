@@ -18,15 +18,7 @@ class TaskController extends Controller
         $commits = [];
 
         if ($task->github_branch && $project->github_repo) {
-            $commits = $githubService->branchExists(
-                $project->github_repo,
-                $task->github_branch
-            );
-        }
-
-
-        if ($task->github_branch && $project->github_repo) {
-            $commits = $githubService->getPullRequestCommits(
+            $commits = $githubService->getBranchCommits(
                 $project->github_repo,
                 $task->github_branch
             );
@@ -202,6 +194,28 @@ class TaskController extends Controller
             'success' => true,
             'branch' => $task->github_branch,
             'message' => 'Existing GitHub branch linked successfully.',
+        ]);
+    }
+
+    public function unlinkGithubBranch(
+        Project $project,
+        Task $task
+    ) {
+        $task = $project->tasks()->findOrFail($task->id);
+
+        if (!$task->github_branch) {
+            return response()->json([
+                'message' => 'No GitHub branch is linked to this task.',
+            ], 422);
+        }
+
+        $task->update([
+            'github_branch' => null,
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'GitHub branch unlinked successfully.',
         ]);
     }
 }

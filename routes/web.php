@@ -164,6 +164,11 @@ Route::middleware('auth')->group(function () {
             'createGithubBranch'
         ])->name('projects.tasks.github-branch');
 
+        Route::delete(
+            '/{project}/tasks/{task}/github-branch',
+            [TaskController::class, 'unlinkGithubBranch']
+        )->name('projects.tasks.github-branch.unlink');
+
         // get existing branch if its have linked repo
 
         Route::get(

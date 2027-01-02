@@ -198,88 +198,54 @@ class GitHubService
 
         [$owner, $repo] = $parts;
 
-        $cacheKey = "github_branch_commits_v3_{$owner}_{$repo}_" . md5($branchName);
+        try {
+            $encodedBranch = implode('/', array_map(
+                'rawurlencode',
+                explode('/', $branchName)
+            ));
 
-        return Cache::remember(
-            $cacheKey,
-            now()->addMinutes(2),
-            function () use ($owner, $repo, $branchName) {
-                try {
-                    $baseUrl = "https://api.github.com/repos/{$owner}/{$repo}";
+            $response = Http::timeout(10)
+                ->accept('application/vnd.github+json')
+                ->withToken(config('services.github.token'))
+                ->withHeaders([
+                    'User-Agent' => 'ProjectManagement',
+                ])
+                ->get(
+                    "https://api.github.com/repos/{$owner}/{$repo}/compare/main...{$encodedBranch}"
+                );
 
-                    // Resolve the selected branch to its latest commit SHA.
-                    $encodedBranch = implode('/', array_map(
-                        'rawurlencode',
-                        explode('/', $branchName)
-                    ));
+            if (!$response->successful()) {
+                Log::error('GitHub branch comparison failed', [
+                    'branch' => $branchName,
+                    'status' => $response->status(),
+                    'body' => $response->body(),
+                ]);
 
-                    $branchResponse = Http::timeout(10)
-                        ->accept('application/vnd.github+json')
-                        ->withToken(config('services.github.token'))
-                        ->withHeaders([
-                            'User-Agent' => 'ProjectManagement',
-                        ])
-                        ->get("{$baseUrl}/branches/{$encodedBranch}");
-
-                    if (!$branchResponse->successful()) {
-                        Log::error('GitHub branch lookup failed', [
-                            'branch' => $branchName,
-                            'status' => $branchResponse->status(),
-                            'body' => $branchResponse->body(),
-                        ]);
-
-                        return [];
-                    }
-
-                    $branchSha = $branchResponse->json('commit.sha');
-
-                    if (!$branchSha) {
-                        return [];
-                    }
-
-                    // Compare main against the selected branch's HEAD SHA.
-                    $response = Http::timeout(10)
-                        ->accept('application/vnd.github+json')
-                        ->withToken(config('services.github.token'))
-                        ->withHeaders([
-                            'User-Agent' => 'ProjectManagement',
-                        ])
-                        ->get("{$baseUrl}/compare/main...{$branchSha}");
-
-                    if (!$response->successful()) {
-                        Log::error('GitHub branch comparison failed', [
-                            'branch' => $branchName,
-                            'status' => $response->status(),
-                            'body' => $response->body(),
-                        ]);
-
-                        return [];
-                    }
-
-                    return collect($response->json('commits', []))
-                        ->map(function ($commit) {
-                            return [
-                                'sha' => substr($commit['sha'], 0, 7),
-                                'message' => $commit['commit']['message'],
-                                'author' => $commit['commit']['author']['name'] ?? 'Unknown',
-                                'date' => $commit['commit']['author']['date'] ?? null,
-                                'url' => $commit['html_url'],
-                            ];
-                        })
-                        ->take(10)
-                        ->values()
-                        ->toArray();
-
-                } catch (ConnectionException $e) {
-                    Log::error('GitHub branch commits connection failed', [
-                        'branch' => $branchName,
-                        'message' => $e->getMessage(),
-                    ]);
-
-                    return [];
-                }
+                return [];
             }
-        );
+
+            return collect($response->json('commits', []))
+                ->map(function ($commit) {
+                    return [
+                        'sha' => substr($commit['sha'], 0, 7),
+                        'message' => $commit['commit']['message'],
+                        'author' => $commit['commit']['author']['name'] ?? 'Unknown',
+                        'date' => $commit['commit']['author']['date'] ?? null,
+                        'url' => $commit['html_url'],
+                    ];
+                })
+                ->take(10)
+                ->values()
+                ->toArray();
+
+        } catch (ConnectionException $e) {
+            Log::error('GitHub branch commits connection failed', [
+                'branch' => $branchName,
+                'message' => $e->getMessage(),
+            ]);
+
+            return [];
+        }
     }
 
 
@@ -309,7 +275,7 @@ class GitHubService
                 ->withHeaders(['User-Agent' => 'ProjectManagement'])
                 ->get(
                     "https://api.github.com/repos/{$owner}/{$repo}/git/ref/heads/" .
-                    implode('/', array_map('rawurlencode', explode('/', $branchName)))
+                        implode('/', array_map('rawurlencode', explode('/', $branchName)))
                 );
 
             if ($response->successful()) {
